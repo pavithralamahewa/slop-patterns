@@ -1,19 +1,19 @@
 {
  "name": "Slop Patterns",
- "version": "1.9.0",
- "released": "2026-11-23",
+ "version": "1.10.0",
+ "released": "2026-11-30",
  "license": "MIT",
  "maintainer": "Pavithra Lamahewa, Precious Studio",
  "url": "https://sloppatterns.com",
  "counts": {
-  "patterns": 562,
+  "patterns": 564,
   "detectableFromCode": 102,
   "needsRenderedPage": 9,
-  "judgementOnly": 451,
-  "sourced": 450,
+  "judgementOnly": 453,
+  "sourced": 452,
   "practitionerObserved": 86,
   "evidenceNeeded": 26,
-  "sourceLinks": 1207
+  "sourceLinks": 1211
  },
  "versioning": {
   "library": "Semantic. MAJOR when a pattern is removed or its id changes. MINOR when patterns or detectors are added. PATCH for wording, sources and fixes to existing detectors.",
@@ -21,6 +21,18 @@
   "ids": "Pattern ids and codes are permanent. A retired pattern keeps its code and is marked retired, never reused."
  },
  "changelog": [
+  {
+   "version": "1.10.0",
+   "date": "2026-11-30",
+   "added": [
+    "A287 The Theme You Can't Hand Back",
+    "A288 The 100vh Hero"
+   ],
+   "changed": [
+    "Library grows from 562 to 564 patterns."
+   ],
+   "notes": "Theme toggles with no way back to the system setting, and full screen heroes sized in vh that hide content under mobile toolbars."
+  },
   {
    "version": "1.9.0",
    "date": "2026-11-23",
