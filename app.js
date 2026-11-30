@@ -21653,6 +21653,82 @@ const DATA=[
   "added": "2026-11-23",
   "updated": "2026-11-23",
   "detect": "judgement"
+ },
+ {
+  "id": "the-theme-you-can-t-hand-back",
+  "name": "The Theme You Can't Hand Back",
+  "track": "surface",
+  "group": "Colour & type",
+  "category": "Colour",
+  "harm": "Accessibility",
+  "origin": "Model",
+  "oneLiner": "A sun and moon toggle that saves light or dark for good, with no way back to following the system setting.",
+  "looksLike": "The header has one icon button that flips between light and dark. Click it once and the choice sticks in local storage forever: the site no longer follows the phone switching to dark at night, and there is no Light, Dark, System choice anywhere. Other open tabs keep the old theme until reloaded, and on a dark device the page often flashes white before the saved theme loads.",
+  "why": "Asked for dark mode, the model writes the shortest version it has seen most often: a boolean in local storage and a class on the root element. Following the operating system is a third state that needs a media query, a reset path and a storage listener, and none of that shows up in a quick demo where the builder clicks the toggle twice and it works.",
+  "who": "People who rely on their system theme for comfort or low vision, people who switch themes by time of day, and anyone who clicked the toggle once to try it.",
+  "theFix": "Follow the system theme by default and set color-scheme: light dark on the root with a color-scheme meta tag in the head. If you add a control, make sure it can return to System, for example a Light, Dark, System choice in settings. Apply any saved choice in a small inline script before first paint, and listen for the storage event so open tabs stay in sync.",
+  "heur": "A theme toggle that writes only 'light' or 'dark' to localStorage with no 'system' value or code path that removes the key, and no color-scheme meta in the head. Human review: click the toggle, then change the OS theme and see whether the page follows; check for a white flash on reload in dark mode.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Top 10 things AI gets wrong in web development",
+    "u": "https://developer.chrome.com/blog/top-10-things-ai-gets-wrong-in-web-dev"
+   },
+   {
+    "t": "Dark mode toggles | Modern Web Guidance",
+    "u": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/dark-mode-toggle"
+   }
+  ],
+  "code": "A287",
+  "rel": [
+   "permanent-midnight",
+   "half-dark-mode",
+   "white-scrollbar-in-the-dark"
+  ],
+  "tier": "sourced",
+  "observed": "Chrome's developer relations team listed a binary light or dark toggle that overrides the OS default with no way back, and missing tab sync, among the things AI models consistently get wrong in web development (November 2026).",
+  "version": "1.0",
+  "added": "2026-11-30",
+  "updated": "2026-11-30",
+  "detect": "judgement"
+ },
+ {
+  "id": "the-100vh-hero",
+  "name": "The 100vh Hero",
+  "track": "surface",
+  "group": "Layout",
+  "category": "Mobile",
+  "harm": "Clarity",
+  "origin": "Model",
+  "oneLiner": "A full screen hero sized in vh that hides its own button under the phone's toolbar and jumps when you start to scroll.",
+  "looksLike": "On a laptop the hero fills the window exactly. On a phone the bottom of it, often the main button or the scroll hint, sits behind the browser toolbar on first load. Start scrolling and the toolbar retracts, the hero grows, and everything below it lurches down. Full height app shells and sidebars do the same, with the bottom row cut off.",
+  "why": "Models reach for h-screen or 100vh because that is how most full screen layouts in their training data were written, long before small and dynamic viewport units existed. The preview runs in a desktop browser where vh matches the visible window, so the gap never shows until someone opens the site on a phone.",
+  "who": "Phone visitors, who are often most of the traffic, especially on short screens or with larger text, where the hidden strip holds the only call to action.",
+  "theFix": "Size full screen sections with svh, or min-height with svh, so they fit the screen with toolbars showing. Use dvh only when you want the layout to resize as the toolbar moves, and keep vh as a fallback for old browsers. Do not pin the key action to the bottom edge of a full height block. Check on a real phone, not only the desktop preview.",
+  "heur": "Classes h-screen or min-h-screen, or height: 100vh, on hero sections, app shells or modals, with no svh or dvh value. Human review: load the page on a phone, check the hero's bottom content is visible, then scroll slowly and watch for a jump.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Top 10 things AI gets wrong in web development",
+    "u": "https://developer.chrome.com/blog/top-10-things-ai-gets-wrong-in-web-dev"
+   },
+   {
+    "t": "When 100vh Lies: Fixing Mobile Viewport Issues",
+    "u": "https://blog.openreplay.com/fix-100vh-mobile-viewport/"
+   }
+  ],
+  "code": "A288",
+  "rel": [
+   "the-rectangular-phone",
+   "clipped-menu",
+   "frozen-type-size"
+  ],
+  "tier": "sourced",
+  "observed": "Chrome's developer relations team listed sizing hero sections and full screen layouts with static vh units, causing content to jump as mobile toolbars expand and retract, among the things AI models consistently get wrong (November 2026).",
+  "version": "1.0",
+  "added": "2026-11-30",
+  "updated": "2026-11-30",
+  "detect": "judgement"
  }
 ];
 var ART={};
@@ -23211,7 +23287,7 @@ Object.assign(ART, {
 /* ===== MCP landing page ===== */
 const MCP_ENDPOINT = 'https://sloppatterns.com/mcp';
 
-const LIB_VERSION = '1.9.0';
+const LIB_VERSION = '1.10.0';
 const dmy = s => { const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const [y,m,d]=String(s).split('-'); return (+d)+' '+M[+m-1]+' '+y; };
 const DETECTED = ['a1','a2','a3','a6','a7','a8','a10','a12','a15','a16','a18','a19','b31','b32','b34','a20','a22','a25','a36','a37','a40','a43','a44','a45','a46','a47','a48','b118','b122','b123','b115','b117','b119','b124','b134','b135','b137','b131','b133','a32','a23','a24','a38','a49','a50','a51','a52','a53','a54','a55','a56','a57','a58','a59','a60','a61','a62','a63','a64','a65','a66','a69','a71','a9','a26','a11','a27','a28','a29','a30','a35','a67','a21','a13','a5','a41','a42','a14','b89','b104','b109','b125','b169','b182','a73','a74','a76','a77','a78','a79','a81','a82','a83','a88','a90','a92','b164','a89','b166','b168','b170','b179','b180','b181'];
 /* rules whose pattern is in this library; counts of patterns use this, counts of rules use DETECTED */
