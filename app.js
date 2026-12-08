@@ -21729,6 +21729,82 @@ const DATA=[
   "added": "2026-11-30",
   "updated": "2026-11-30",
   "detect": "judgement"
+ },
+ {
+  "id": "the-app-that-keeps-selling",
+  "name": "The App That Keeps Selling",
+  "track": "surface",
+  "group": "Copy",
+  "category": "Copy",
+  "harm": "Clarity",
+  "origin": "Model",
+  "oneLiner": "Screens inside the product are written like a landing page: slogans on the login, pep talk on the dashboard, a sentence of pitch under every button.",
+  "looksLike": "You are already signed up, but the sign in screen still carries a tagline and three short slogans. The dashboard greets you with 'Ready to unleash today's potential?', an empty list says 'Your command center awaits', and a small button like Add a reference sits above a full sentence explaining what adding a reference will do for you. The page title you need, like Projects or Open tasks, is missing or buried under the copy.",
+  "why": "When the prompt does not say what a screen is for, the model fills it with the most common text it knows for a web page, which is marketing copy. Human raters tend to reward text that sounds polished and enthusiastic, so the tool learns that more pitch looks more finished, and nobody tells it the user has already bought in.",
+  "who": "Everyday users, who have to read past slogans to find the label they need, and screen reader users, who hear every line of it before reaching the control.",
+  "theFix": "Inside the app, write labels, not pitches. Title each screen with what it holds (Projects, Billing, Open tasks), let a clear button label stand alone without a sentence restating it, and keep empty states to what is missing and the one action that fills it. Keep persuasive copy on the marketing site.",
+  "heur": "Human review: read every heading and helper line on a signed in screen and ask whether it names a thing or an action. Flag slogans, rhetorical questions, words like unleash, supercharge or elevate, and help text that repeats the button above it.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "LLM UI Smells & How to Avoid Them",
+    "u": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+   },
+   {
+    "t": "LLM UI Smells & How to Avoid Them (Simon Willison's Weblog)",
+    "u": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
+   }
+  ],
+  "code": "A289",
+  "rel": [
+   "landing-page-air-in-the-app",
+   "verb-cosplay",
+   "same-words-twice"
+  ],
+  "tier": "sourced",
+  "observed": "A December 2026 checklist of LLM UI smells, shared by Simon Willison, lists performative marketing copy as a recurring tell of model built interfaces, saying every screen reads like an insecure startup landing page, with hints that restate their own buttons.",
+  "version": "1.0",
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "detect": "judgement"
+ },
+ {
+  "id": "the-same-invented-brand",
+  "name": "The Same Invented Brand",
+  "track": "surface",
+  "group": "Copy",
+  "category": "Branding",
+  "harm": "Credibility",
+  "origin": "Training data",
+  "oneLiner": "Brands the model names itself come from a tiny pool, so unrelated AI built sites are all called Lumen, Meridian or Willowmere.",
+  "looksLike": "A fintech app, an AI startup and a SaaS tool, built separately, are each called Lumen. A law firm and a wedding venue share a gold accent and a name like Meridian, and every coffee roaster is Ember and Something. The same invented names turn up again in sample companies, demo workspaces and template brands.",
+  "why": "Asked to build a site without a fixed name, the model invents one, and a model picks the most probable answer, so it lands on the same few soft, light themed words every time. Each builder only sees their own site, so the repeat is invisible until two of them meet.",
+  "who": "Founders and small businesses who keep the placeholder brand, and visitors who have seen the name before and read the site as a template.",
+  "theFix": "Give the tool the real name, tagline and colours before it writes anything, and never ship a brand, product or sample company the model named. If you need placeholder brands, use a clearly fictional list of your own and replace them before launch.",
+  "heur": "Search page titles, logos and demo data for names such as Lumen, Meridian, Willowmere or Ember paired with another word, and ask whether the owner chose the name or the model did.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Why do AI websites all look the same?",
+    "u": "https://orbital.supply/blog/why-ai-websites-look-the-same"
+   },
+   {
+    "t": "Your AI-Built Website Looks Exactly Like Your Competitor's. I Have the Receipts.",
+    "u": "https://dev.to/irfangulzarx/your-ai-built-website-looks-exactly-like-your-competitors-i-have-the-receipts-1nc8"
+   }
+  ],
+  "code": "A290",
+  "rel": [
+   "the-marcus-chen-persona",
+   "same-opening-every-product",
+   "the-weightless-headline"
+  ],
+  "tier": "sourced",
+  "observed": "In a November 2026 test of twelve one line landing page prompts per model, Claude Sonnet 5.5 named three unrelated companies Lumen, Claude Opus 5.5 used Meridian twice, and both models named the wedding venue Willowmere.",
+  "version": "1.0",
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "detect": "judgement"
  }
 ];
 var ART={};
@@ -23287,7 +23363,7 @@ Object.assign(ART, {
 /* ===== MCP landing page ===== */
 const MCP_ENDPOINT = 'https://sloppatterns.com/mcp';
 
-const LIB_VERSION = '1.10.0';
+const LIB_VERSION = '1.11.0';
 const dmy = s => { const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const [y,m,d]=String(s).split('-'); return (+d)+' '+M[+m-1]+' '+y; };
 const DETECTED = ['a1','a2','a3','a6','a7','a8','a10','a12','a15','a16','a18','a19','b31','b32','b34','a20','a22','a25','a36','a37','a40','a43','a44','a45','a46','a47','a48','b118','b122','b123','b115','b117','b119','b124','b134','b135','b137','b131','b133','a32','a23','a24','a38','a49','a50','a51','a52','a53','a54','a55','a56','a57','a58','a59','a60','a61','a62','a63','a64','a65','a66','a69','a71','a9','a26','a11','a27','a28','a29','a30','a35','a67','a21','a13','a5','a41','a42','a14','b89','b104','b109','b125','b169','b182','a73','a74','a76','a77','a78','a79','a81','a82','a83','a88','a90','a92','b164','a89','b166','b168','b170','b179','b180','b181'];
 /* rules whose pattern is in this library; counts of patterns use this, counts of rules use DETECTED */

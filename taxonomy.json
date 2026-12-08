@@ -1,11 +1,11 @@
 {
  "name": "Slop Patterns taxonomy",
- "version": "1.10.0",
- "released": "2026-11-30",
+ "version": "1.11.0",
+ "released": "2026-12-07",
  "license": "MIT",
  "url": "https://sloppatterns.com",
  "cite": "https://github.com/pavithralamahewa/slop-patterns/blob/main/CITATION.cff",
- "count": 564,
+ "count": 566,
  "checkedAutomatically": 101,
  "patterns": [
   {
@@ -14426,6 +14426,56 @@
     {
      "t": "When 100vh Lies: Fixing Mobile Viewport Issues",
      "u": "https://blog.openreplay.com/fix-100vh-mobile-viewport/"
+    }
+   ]
+  },
+  {
+   "code": "A289",
+   "id": "the-app-that-keeps-selling",
+   "name": "The App That Keeps Selling",
+   "category": "Copy",
+   "track": "surface",
+   "harm": "Clarity",
+   "detection": "needs a person",
+   "url": "https://sloppatterns.com/#the-app-that-keeps-selling",
+   "version": "1.0",
+   "added": "2026-12-07",
+   "updated": "2026-12-07",
+   "oneLiner": "Screens inside the product are written like a landing page: slogans on the login, pep talk on the dashboard, a sentence of pitch under every button.",
+   "fix": "Inside the app, write labels, not pitches. Title each screen with what it holds (Projects, Billing, Open tasks), let a clear button label stand alone without a sentence restating it, and keep empty states to what is missing and the one action that fills it. Keep persuasive copy on the marketing site.",
+   "sources": [
+    {
+     "t": "LLM UI Smells & How to Avoid Them",
+     "u": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+    },
+    {
+     "t": "LLM UI Smells & How to Avoid Them (Simon Willison's Weblog)",
+     "u": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
+    }
+   ]
+  },
+  {
+   "code": "A290",
+   "id": "the-same-invented-brand",
+   "name": "The Same Invented Brand",
+   "category": "Branding",
+   "track": "surface",
+   "harm": "Credibility",
+   "detection": "needs a person",
+   "url": "https://sloppatterns.com/#the-same-invented-brand",
+   "version": "1.0",
+   "added": "2026-12-07",
+   "updated": "2026-12-07",
+   "oneLiner": "Brands the model names itself come from a tiny pool, so unrelated AI built sites are all called Lumen, Meridian or Willowmere.",
+   "fix": "Give the tool the real name, tagline and colours before it writes anything, and never ship a brand, product or sample company the model named. If you need placeholder brands, use a clearly fictional list of your own and replace them before launch.",
+   "sources": [
+    {
+     "t": "Why do AI websites all look the same?",
+     "u": "https://orbital.supply/blog/why-ai-websites-look-the-same"
+    },
+    {
+     "t": "Your AI-Built Website Looks Exactly Like Your Competitor's. I Have the Receipts.",
+     "u": "https://dev.to/irfangulzarx/your-ai-built-website-looks-exactly-like-your-competitors-i-have-the-receipts-1nc8"
     }
    ]
   }
