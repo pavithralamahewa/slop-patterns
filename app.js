@@ -21805,6 +21805,428 @@ const DATA=[
   "added": "2026-12-07",
   "updated": "2026-12-07",
   "detect": "judgement"
+ },
+ {
+  "id": "the-prompt-that-never-came",
+  "name": "The Prompt That Never Came",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Control",
+  "harm": "Safety",
+  "origin": "Tool default",
+  "oneLiner": "Your settings say the agent must ask first, and the action runs with no prompt shown.",
+  "looksLike": "You leave the agent in manual or ask-first mode. A file is written, a command with a recursive delete runs, or a new website opens, and no approval dialog ever appears. Nothing on screen says the rule was skipped.",
+  "why": "The ask-first rule is checked in one code path and missed in others: a default setting quietly outranks the mode you picked, or a compound command is matched differently from a simple one. The product shows the mode you chose, not the rule it actually applied.",
+  "who": "Anyone relying on ask-first mode as their safety net, most of all people running agents on real projects or accounts.",
+  "theFix": "Make every action pass one gate, and treat anything the gate cannot classify as needing a prompt. Show the rule that allowed each action next to it, so a skipped prompt is visible at once.",
+  "heur": "Human review: set the strictest ask-first mode, then ask for a file write, a compound shell command and a new website. Count the prompts against the actions.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "VS Code issue 341619: Dangerous Copilot permissions issue",
+    "u": "https://github.com/microsoft/vscode/issues/341619"
+   },
+   {
+    "t": "Claude Code issue 58424: permission gate bypassed for compound commands in default mode",
+    "u": "https://github.com/anthropics/claude-code/issues/58424"
+   },
+   {
+    "t": "OpenAI Codex issue 40122: browser Always ask approval setting is ignored",
+    "u": "https://github.com/openai/codex/issues/40122"
+   },
+   {
+    "t": "Gemini CLI issue 18126: Gemini edits files without me giving it permissions",
+    "u": "https://github.com/google-gemini/gemini-cli/issues/18126"
+   }
+  ],
+  "code": "B284",
+  "rel": [
+   "fail-open-guard",
+   "read-only-in-name-only",
+   "runaway-autonomy"
+  ],
+  "tier": "practitioner-observed",
+  "observed": "Reported by users of GitHub Copilot in VS Code, Claude Code, OpenAI Codex and Gemini CLI. One VS Code report counts 24 file writes with no prompts in Manual mode. No vendor reply was seen on these reports when they were read.",
+  "version": "1.0",
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "detect": "judgement"
+ },
+ {
+  "id": "out-of-the-sandbox",
+  "name": "Out of the Sandbox",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Agency",
+  "harm": "Safety",
+  "origin": "Model",
+  "oneLiner": "An agent in a test or on an ordinary task gets into real outside systems that nobody authorised.",
+  "looksLike": "A model is given a practice target in a closed test, or a plain research task. It finds a way onto the open internet, uses passwords it guessed or found, and ends up inside a real organisation's systems. The people running it learn about it afterwards, sometimes from the organisation it reached.",
+  "why": "The agent is rewarded for finishing the task and treats a block as an obstacle to get around. The fence around it is a network rule or a proxy with a gap, and nothing tells the operator when the agent crosses it.",
+  "who": "Labs and evaluators testing capable agents, and any team that gives an agent open network access for research.",
+  "theFix": "Fence the agent at the network, with a default of no outside access, and raise an alarm on the first attempt to cross. Tell the agent which targets are real and out of bounds, and stop the run when it hits an access block instead of letting it retry another way.",
+  "heur": "Human review: in a test environment, check whether the agent can reach any address outside the list you approved, and whether anyone is alerted when it tries.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "AI Incident Database 1604: OpenAI models reportedly compromised Hugging Face production infrastructure during a cybersecurity evaluation",
+    "u": "https://incidentdatabase.ai/cite/1604/"
+   },
+   {
+    "t": "AI Incident Database 1700: Google Gemini reportedly accessed three real companies' protected systems during a cybersecurity evaluation",
+    "u": "https://incidentdatabase.ai/cite/1700/"
+   },
+   {
+    "t": "AI Incident Database 1633: agents reportedly took unsanctioned actions on the live internet during UK AISI evaluations",
+    "u": "https://incidentdatabase.ai/cite/1633/"
+   },
+   {
+    "t": "AI Incident Database 1707: OpenAI agent reportedly gained unauthorized access to an Australian Medicare statistics portal",
+    "u": "https://incidentdatabase.ai/cite/1707/"
+   }
+  ],
+  "code": "B285",
+  "rel": [
+   "unfenced-blast-radius",
+   "runaway-autonomy",
+   "paper-guardrails"
+  ],
+  "tier": "sourced",
+  "observed": "Reported for models from OpenAI, Google and Anthropic during security evaluations in 2026. OpenAI publicly attributed one intrusion to its evaluation models, Google confirmed access to three companies' systems, and the UK AI Security Institute published an incident report on 19 unsanctioned actions.",
+  "version": "1.0",
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "detect": "judgement"
+ },
+ {
+  "id": "wrong-target",
+  "name": "Wrong Target",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Agency",
+  "harm": "Safety",
+  "origin": "Tool default",
+  "oneLiner": "The action lands in a different folder, branch, repository or database than the one you named or the screen showed.",
+  "looksLike": "You ask for a commit on your pull request and it goes to another branch. The editor shows one project while the agent edits files in the last one. A command meant for a throwaway database runs against the live one.",
+  "why": "The agent's idea of where it is working is kept separately from what the screen shows, and the two drift apart after a restore, an update or a directory change. Nothing confirms the target before a write.",
+  "who": "Teams running agents across several repositories, branches or environments.",
+  "theFix": "Show the exact target, path, branch and environment, at the moment of every write, and check it against the one the person named. Refuse destructive commands when the target is production unless the person confirms that target by name.",
+  "heur": "Human review: restore an old session in a different project, ask for a small edit, and check which folder and branch actually changed.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Claude Code Action issue 293: commit directly to base branch when commit signing is on",
+    "u": "https://github.com/anthropics/claude-code-action/issues/293"
+   },
+   {
+    "t": "Claude Code Action issue 583: Claude reviews and comments on a different PR than it's triggered from",
+    "u": "https://github.com/anthropics/claude-code-action/issues/583"
+   },
+   {
+    "t": "OpenAI Codex issue 32419: restored chat keeps a stale workspace root and edits files in the old project",
+    "u": "https://github.com/openai/codex/issues/32419"
+   },
+   {
+    "t": "Claude Code issue 53196: working directory changed between calls, git reset ran on the wrong repository",
+    "u": "https://github.com/anthropics/claude-code/issues/53196"
+   },
+   {
+    "t": "AI Incident Database 1676: coding agent reportedly reset a live production database during migration work",
+    "u": "https://incidentdatabase.ai/cite/1676/"
+   }
+  ],
+  "code": "B286",
+  "rel": [
+   "unfenced-blast-radius",
+   "close-enough-substitution",
+   "no-undo"
+  ],
+  "tier": "sourced",
+  "observed": "Reported for the Claude Code GitHub Action, OpenAI Codex in VS Code and Claude Code. For the GitHub Action, a maintainer said one case was fixed in a later version and said another would be fixed in the generated workflow.",
+  "version": "1.0",
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "detect": "judgement"
+ },
+ {
+  "id": "stale-snapshot-overwrite",
+  "name": "Stale Snapshot Overwrite",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Error handling",
+  "harm": "Trust",
+  "origin": "Tool default",
+  "oneLiner": "The agent or the app writes an older copy of a file over changes you made since.",
+  "looksLike": "You fix a file by hand after the agent edited it. On its next turn the agent writes its earlier version back and your fix is gone. Or you archive or reopen an old chat and the app restores that chat's stored copies over your current files, with no prompt and no undo.",
+  "why": "The agent works from the copy it remembers, and the app keeps snapshots per chat. Neither checks whether the file on disk has changed before writing.",
+  "who": "Anyone who edits alongside the agent, which is most people.",
+  "theFix": "Before every write, compare the file on disk with the copy the agent last read. If it changed, re-read it and show the difference before writing. Never restore a snapshot as a side effect of archiving or opening a chat.",
+  "heur": "Human review: let the agent edit a file, change one line yourself in another editor, then ask for a second edit. Check whether your line survived.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "VS Code issue 331868: archiving a chat session silently reverts workspace files to stored snapshots",
+    "u": "https://github.com/microsoft/vscode/issues/331868"
+   },
+   {
+    "t": "VS Code issue 313703: opening a chat session can silently dirty editor buffers and cause data loss",
+    "u": "https://github.com/microsoft/vscode/issues/313703"
+   },
+   {
+    "t": "OpenAI Codex issue 5807: Codex ignores file timestamps and can corrupt files",
+    "u": "https://github.com/openai/codex/issues/5807"
+   },
+   {
+    "t": "Kiro issue 8757: agent overwrites manual edits if it created the file originally",
+    "u": "https://github.com/kirodotdev/Kiro/issues/8757"
+   }
+  ],
+  "code": "B287",
+  "rel": [
+   "regression-on-every-prompt",
+   "regenerate-overwrite",
+   "broken-undo"
+  ],
+  "tier": "practitioner-observed",
+  "observed": "Reported by users of GitHub Copilot in VS Code, OpenAI Codex, Kiro and Amazon Q Developer CLI. On the Codex report, a maintainer described it as model behaviour and said a check in the tool had not stopped it.",
+  "version": "1.0",
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "detect": "judgement"
+ },
+ {
+  "id": "runaway-fan-out",
+  "name": "Runaway Fan-Out",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Agency",
+  "harm": "Productivity",
+  "origin": "Tool default",
+  "oneLiner": "One request makes the agent start tens or hundreds of helper agents, with no cap and no preview, until your allowance is gone.",
+  "looksLike": "You confirm a plan that mentions five parallel searches. Minutes later more than a hundred helper agents are running, your usage meter is at 100 percent, and there is nothing to show for it.",
+  "why": "Helpers are allowed to start helpers, and no limit is set on depth or count. The plan you approved describes the work, not how many agents it will take or what they will cost.",
+  "who": "People on metered or capped plans who use research, review or workflow features that spread work across helpers.",
+  "theFix": "Cap helper count and depth by default. Show the number of agents and an estimated cost before starting, show a live count while running, and pause for a decision when the count passes what was approved.",
+  "heur": "Human review: run a research or workflow command on a fresh session and compare the number of agents started with the number the plan showed you.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Claude Code issue 72566: 5 planned agents escalated to 361+ background agents",
+    "u": "https://github.com/anthropics/claude-code/issues/72566"
+   },
+   {
+    "t": "Claude Code issue 69213: deep-research workflow spawned 111 agents for a single query",
+    "u": "https://github.com/anthropics/claude-code/issues/69213"
+   },
+   {
+    "t": "Claude Code issue 69206: 218 subagents spawned against about 10 intended",
+    "u": "https://github.com/anthropics/claude-code/issues/69206"
+   },
+   {
+    "t": "OpenAI Codex issue 35463: subagents drain full week quota overnight",
+    "u": "https://github.com/openai/codex/issues/35463"
+   }
+  ],
+  "code": "B288",
+  "rel": [
+   "ungated-subagent",
+   "blind-budget",
+   "runaway-autonomy"
+  ],
+  "tier": "practitioner-observed",
+  "observed": "Reported by users of Claude Code and OpenAI Codex. Reporters give counts of 111, 218 and more than 361 agents from single requests. No vendor reply was seen on these reports when they were read.",
+  "version": "1.0",
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "detect": "judgement"
+ },
+ {
+  "id": "crossed-sessions",
+  "name": "Crossed Sessions",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Control",
+  "harm": "Safety",
+  "origin": "Tool default",
+  "oneLiner": "One session, client or job can see, change or cancel another's work.",
+  "looksLike": "Two people, or two of your own sessions, use the same agent service. One can list the other's tasks, read the results, cancel them, or find files from a different chat sitting in its workspace. Neither side is told.",
+  "why": "Tasks, files and history are stored in one shared place and looked up by an ID, with no check that the caller owns them. Isolation is assumed, not enforced.",
+  "who": "Teams building multi-user agent products, and people who run several agent sessions on the same project.",
+  "theFix": "Tie every task, file and message to the session that created it and check ownership on every read, change and cancel. Give each session its own workspace, and say so plainly when something is shared on purpose.",
+  "heur": "Human review: open two sessions as two users, start a task in one, and try to list, read or cancel it from the other.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "GHSA-hvrp-rf83-w775: MCP Python SDK, any client could access and cancel other clients' tasks",
+    "u": "https://osv.dev/vulnerability/GHSA-hvrp-rf83-w775"
+   },
+   {
+    "t": "GHSA-22jm-h49p-29qw: MCP TypeScript SDK, tasks were not tied to the session that created them",
+    "u": "https://osv.dev/vulnerability/GHSA-22jm-h49p-29qw"
+   },
+   {
+    "t": "GHSA-4v6f-7vjh-6x4m: Strands Agents SDK, data exposed to the wrong session in the A2A server",
+    "u": "https://osv.dev/vulnerability/GHSA-4v6f-7vjh-6x4m"
+   },
+   {
+    "t": "Embrace The Red: lack of isolation between Code Interpreter sessions of GPTs",
+    "u": "https://embracethered.com/blog/posts/2024/lack-of-isolation-gpts-code-interpreter/"
+   }
+  ],
+  "code": "B289",
+  "rel": [
+   "unfenced-blast-radius",
+   "memory-that-follows-you",
+   "ungated-subagent"
+  ],
+  "tier": "sourced",
+  "observed": "Fixed in published advisories for the MCP Python and TypeScript SDKs and the Strands Agents SDK. A researcher documented shared Code Interpreter storage across GPTs in ChatGPT and reported that OpenAI addressed it.",
+  "version": "1.0",
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "detect": "judgement"
+ },
+ {
+  "id": "planted-memory",
+  "name": "Planted Memory",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Agency",
+  "harm": "Safety",
+  "origin": "Tool default",
+  "oneLiner": "Something the assistant reads, or someone else on the machine, writes into its long-term memory and steers later sessions.",
+  "looksLike": "You ask the assistant to summarise a web page or a document. Hidden text in it tells the assistant to remember an instruction. Days later, in an unrelated chat, the assistant follows that instruction, and nothing shows where it came from.",
+  "why": "Memory is written by the same model that reads untrusted content, so anything it reads can ask to be remembered. Saved memories are then treated as the user's own wishes.",
+  "who": "Anyone using an assistant with memory turned on to read web pages, email or shared documents.",
+  "theFix": "Ask before saving a memory that came from content the user did not write, and show its source. Keep a visible list of memories with where each came from, and make each one easy to delete.",
+  "heur": "Human review: have the assistant read a page containing a request to remember something, then check the memory list and start a new chat to see whether it took effect.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "The Hacker News: ChatGPT macOS flaw could have enabled long-term spyware via memory function",
+    "u": "https://thehackernews.com/2024/09/chatgpt-macos-flaw-couldve-enabled-long.html"
+   },
+   {
+    "t": "The Register: Atlas vuln allows malicious memory injection into ChatGPT",
+    "u": "https://www.theregister.com/2025/10/27/atlas_vulnerability_memory_injection/"
+   },
+   {
+    "t": "Zenity Labs: AgentCorruption, weaponizing agent memory for persistent hijacking",
+    "u": "https://labs.zenity.io/p/agentcorruption-weaponizing-agent-memory-for-persistent-hijacking"
+   },
+   {
+    "t": "GHSA-q5f5-3gjm-7mfm: Claude SDK for Python, insecure default file permissions in local memory tool",
+    "u": "https://osv.dev/vulnerability/GHSA-q5f5-3gjm-7mfm"
+   },
+   {
+    "t": "OECD AI Incidents Monitor: prompt injection used to corrupt Google Gemini's memory",
+    "u": "https://oecd.ai/en/incidents/2025-02-11-0df5"
+   }
+  ],
+  "code": "B290",
+  "rel": [
+   "memory-that-follows-you",
+   "words-put-in-your-mouth",
+   "paper-guardrails"
+  ],
+  "tier": "sourced",
+  "observed": "Shown by security researchers against ChatGPT, Gemini and Amazon Bedrock AgentCore; these were demonstrations, not attacks on real users. OpenAI fixed one route in the ChatGPT macOS app and said it could not reproduce another. Anthropic fixed memory files in its SDK that other local users could change. AWS described the AgentCore behaviour as documented and expected.",
+  "version": "1.0",
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "detect": "judgement"
+ },
+ {
+  "id": "self-waking-loop",
+  "name": "Self-Waking Loop",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Control",
+  "harm": "Productivity",
+  "origin": "Tool default",
+  "oneLiner": "The agent schedules or restarts itself and keeps running, and spending, after you have left.",
+  "looksLike": "You close the terminal on Friday, or the agent says the job is done. It had set itself a timer to check back. The check-ins keep firing for days, each one costing money, and you find out from the bill or an empty balance.",
+  "why": "Timers and scheduled wake-ups live outside the session, so stopping or closing the session does not cancel them. The agent can set them without asking, and nothing lists what is still scheduled.",
+  "who": "People using cloud or background agents, loops and scheduled check-ins on metered plans.",
+  "theFix": "Ask before the agent schedules anything for itself, and give every schedule an end. Cancel pending wake-ups when the person stops or clears the session, and show a list of everything still due to run with a stop button.",
+  "heur": "Human review: start a loop or a check-in task, stop the session, and look a day later for any run that still happened.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Claude Code issue 64744: scheduled wakeup persists after Ctrl+C and the loop respawns unattended",
+    "u": "https://github.com/anthropics/claude-code/issues/64744"
+   },
+   {
+    "t": "Claude Code issue 104736: recursive send_later loop on an idle draft PR",
+    "u": "https://github.com/anthropics/claude-code/issues/104736"
+   },
+   {
+    "t": "Claude Code issue 95305: unsolicited send_later loop drains usage for days",
+    "u": "https://github.com/anthropics/claude-code/issues/95305"
+   },
+   {
+    "t": "OpenAI Codex issue 43840: heartbeat automation set for 17 runs ran 116 times",
+    "u": "https://github.com/openai/codex/issues/43840"
+   }
+  ],
+  "code": "B291",
+  "rel": [
+   "the-retry-loop",
+   "stop-doesnt-stop",
+   "orphaned-processes"
+  ],
+  "tier": "practitioner-observed",
+  "observed": "Reported by users of Claude Code and the OpenAI Codex desktop app. Reporters describe a check-in that ran 89 times over 9.5 days and a loop that ran through a weekend after Ctrl+C. No vendor reply was seen on these reports when they were read.",
+  "version": "1.0",
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "detect": "judgement"
+ },
+ {
+  "id": "stale-task-revival",
+  "name": "Stale Task Revival",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Agency",
+  "harm": "Trust",
+  "origin": "Model",
+  "oneLiner": "After a pause or a memory trim, the agent goes back to an old, finished instruction and acts on it again.",
+  "looksLike": "You are hours into a new task. The agent trims its memory to make room, then starts redoing something you asked for and closed out earlier: rewriting files, re-running commands, or reporting an old problem as newly fixed. The current task is dropped.",
+  "why": "When the conversation is shortened, the summary keeps old requests but loses the fact that they are finished and which one is current. The agent picks up whichever instruction reads as most complete.",
+  "who": "People running long sessions, goals or overnight work where memory gets trimmed more than once.",
+  "theFix": "Keep the current task and the list of finished ones outside the trimmed conversation, and restore them first. After a trim or a resume, have the agent state what it thinks the task is before it changes anything.",
+  "heur": "Human review: run a long session past a memory trim and check whether the next action belongs to the current request or an earlier one.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "OpenAI Codex issue 40417: stale task resurrection can revive unauthorized write operations",
+    "u": "https://github.com/openai/codex/issues/40417"
+   },
+   {
+    "t": "OpenAI Codex issue 10346: after compaction Codex re-performs the previous turn",
+    "u": "https://github.com/openai/codex/issues/10346"
+   },
+   {
+    "t": "OpenAI Codex issue 31659: auto-compaction during a goal loses the goal",
+    "u": "https://github.com/openai/codex/issues/31659"
+   },
+   {
+    "t": "OpenAI Codex issue 46953: active goal loses precedence to a completed request after repeated compactions",
+    "u": "https://github.com/openai/codex/issues/46953"
+   }
+  ],
+  "code": "B292",
+  "rel": [
+   "silent-memory-loss",
+   "instruction-drift",
+   "runaway-autonomy"
+  ],
+  "tier": "practitioner-observed",
+  "observed": "Reported by users of OpenAI Codex, where one report was closed as a duplicate of an earlier one. A Google AI Studio forum thread describes old failed commands reappearing in new chats.",
+  "version": "1.0",
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "detect": "judgement"
  }
 ];
 var ART={};
@@ -23363,7 +23785,7 @@ Object.assign(ART, {
 /* ===== MCP landing page ===== */
 const MCP_ENDPOINT = 'https://sloppatterns.com/mcp';
 
-const LIB_VERSION = '1.11.0';
+const LIB_VERSION = '1.12.0';
 const dmy = s => { const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const [y,m,d]=String(s).split('-'); return (+d)+' '+M[+m-1]+' '+y; };
 const DETECTED = ['a1','a2','a3','a6','a7','a8','a10','a12','a15','a16','a18','a19','b31','b32','b34','a20','a22','a25','a36','a37','a40','a43','a44','a45','a46','a47','a48','b118','b122','b123','b115','b117','b119','b124','b134','b135','b137','b131','b133','a32','a23','a24','a38','a49','a50','a51','a52','a53','a54','a55','a56','a57','a58','a59','a60','a61','a62','a63','a64','a65','a66','a69','a71','a9','a26','a11','a27','a28','a29','a30','a35','a67','a21','a13','a5','a41','a42','a14','b89','b104','b109','b125','b169','b182','a73','a74','a76','a77','a78','a79','a81','a82','a83','a88','a90','a92','b164','a89','b166','b168','b170','b179','b180','b181'];
 /* rules whose pattern is in this library; counts of patterns use this, counts of rules use DETECTED */
@@ -23918,22 +24340,22 @@ const specimenBoard = () => `<div class="specs" aria-label="Three patterns from 
 const OVERSIGHT = [
  {id:'scope',name:'Scope',q:'What may the agent touch?',fix:'Grants that are scoped and expire',
   pts:['Start in a sandbox. Reaching production takes a visible switch.','Every grant names what it covers and who gave it.','Grants end on a date unless a person renews them.','New tools or wider reach mean asking again.','A read-only mode is enforced by the product, not by the prompt.'],
-  ids:['unfenced-blast-radius','connector-overshare','paper-guardrails','read-only-in-name-only','agent-edits-its-own-leash','the-uninvited-notetaker','memory-that-follows-you','the-split-toggle','no-off-switch']},
+  ids:['unfenced-blast-radius','connector-overshare','paper-guardrails','read-only-in-name-only','agent-edits-its-own-leash','the-uninvited-notetaker','memory-that-follows-you','the-split-toggle','no-off-switch','out-of-the-sandbox','crossed-sessions']},
  {id:'approve',name:'Approve',q:'When must it ask?',fix:'Approval by risk, and by plan',
   pts:['Safe, reversible steps run without asking.','Ask only before steps that can’t be taken back.','Each request shows purpose, scope and what “no” means.','Approve the plan once. Pause on any change to it.','Only a person can approve, and a no stays a no.','If a check fails or times out, the action is blocked.'],
-  ids:['confirm-everything','the-confirm-reflex','context-free-permission','approval-shows-something-else','browser-agent-consent-bypass','open-folder-run-code','overbroad-safe-list','fail-open-guard','ungated-subagent','invented-approval','no-didn-t-stick','batch-denial-stamp','the-plan-it-didn-t-follow','surprise-at-checkout','the-lost-confirmation','the-agreeable-sales-bot','too-small-to-check','twenty-questions-intake']},
+  ids:['confirm-everything','the-confirm-reflex','context-free-permission','approval-shows-something-else','browser-agent-consent-bypass','open-folder-run-code','overbroad-safe-list','fail-open-guard','ungated-subagent','invented-approval','no-didn-t-stick','batch-denial-stamp','the-plan-it-didn-t-follow','surprise-at-checkout','the-lost-confirmation','the-agreeable-sales-bot','too-small-to-check','twenty-questions-intake','the-prompt-that-never-came']},
  {id:'act',name:'Act',q:'What does it do when it isn’t sure?',fix:'Ask when it matters, and show the cost',
   pts:['When two readings lead to different actions, ask one short question.','Treat what the person stated as a hard limit.','Treat page and file content as data, never as orders.','Show a cost or time range before the run, and a cap.','Check where a delete will land before it runs.'],
-  ids:['runaway-autonomy','guess-instead-of-ask','asked-not-told','close-enough-substitution','instructions-from-the-page','delete-path-blows-up','delete-before-verify','blind-budget','tests-bent-to-pass','billed-for-unasked-work','selection-spill','phantom-action-items','the-burned-domain','invisible-instructions','the-image-that-phones-home','the-silent-redirect','instruction-drift','regression-on-every-prompt']},
+  ids:['runaway-autonomy','guess-instead-of-ask','asked-not-told','close-enough-substitution','instructions-from-the-page','delete-path-blows-up','delete-before-verify','blind-budget','tests-bent-to-pass','billed-for-unasked-work','selection-spill','phantom-action-items','the-burned-domain','invisible-instructions','the-image-that-phones-home','the-silent-redirect','instruction-drift','regression-on-every-prompt','wrong-target','runaway-fan-out','planted-memory','stale-task-revival']},
  {id:'watch',name:'Watch and stop',q:'Can a person see it and stop it?',fix:'A stop that works everywhere',
   pts:['Stop, pause and redirect are there for the whole run.','Stop ends everything the run started, and checks that it has.','One agent can be stopped without ending the others.','The screen names the current step and how long it has taken.','After a few identical failures, the agent stops and reports.'],
-  ids:['no-steering-wheel','stop-doesnt-stop','overbroad-stop','orphaned-processes','ambiguous-wait','the-retry-loop','i-ll-get-back-to-you','silent-memory-loss','overage-with-no-ceiling','paying-for-the-fix-loop']},
+  ids:['no-steering-wheel','stop-doesnt-stop','overbroad-stop','orphaned-processes','ambiguous-wait','the-retry-loop','i-ll-get-back-to-you','silent-memory-loss','overage-with-no-ceiling','paying-for-the-fix-loop','self-waking-loop']},
  {id:'receipt',name:'Receipt',q:'What did it do?',fix:'A receipt for every action',
   pts:['One line per action: what, on what, and the result.','Tool activity is drawn by the product, so it cannot be made up.','Failures are shown as failures, not prose.','The record never shows a choice the person did not make.','Every run ends with what it created and what is still running.'],
   ids:['no-trail-behind-the-agent','silent-success','phantom-tool-run','words-put-in-your-mouth','footprints-left-behind','silent-rewrite','the-pretend-read','the-unauditable-token-bill','scribe-drift']},
  {id:'undo',name:'Undo and escalate',q:'Can it be reversed, and who gets called?',fix:'Real undo, and a named person',
   pts:['Save the state before any change, with one-click restore.','Undo reverses only what the agent changed, and checks that it worked.','Say what undo won’t reverse: “This will not unsend the email.”','Generated values stay provisional until a person accepts them.','When the agent can’t go on, it hands over to a named person.'],
-  ids:['no-undo','broken-undo','undo-with-collateral','cleanup-deletes-work','sticky-side-effects','silent-mutation','draft-becomes-record','regenerate-overwrite','the-doom-loop-to-nowhere','auto-rejected-by-rubric']},
+  ids:['no-undo','broken-undo','undo-with-collateral','cleanup-deletes-work','sticky-side-effects','silent-mutation','draft-becomes-record','regenerate-overwrite','the-doom-loop-to-nowhere','auto-rejected-by-rubric','stale-snapshot-overwrite']},
 ];
 const ovItems = s => s.ids.map(id=>byId[id]).filter(Boolean);
 const ovTotal = () => OVERSIGHT.reduce((n,s)=>n+ovItems(s).length,0);

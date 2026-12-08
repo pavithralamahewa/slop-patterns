@@ -1,12 +1,30 @@
 # Slop Patterns — changelog
 
-Current: **v1.11.0** (2026-12-07). Machine-readable: `/library.json`. Also available from the MCP server as the `changelog` tool.
+Current: **v1.12.0** (2026-12-08). Machine-readable: `/library.json`. Also available from the MCP server as the `changelog` tool.
 
 ## How versions work
 
 - **Library:** Semantic. MAJOR when a pattern is removed or its id changes. MINOR when patterns or detectors are added. PATCH for wording, sources and fixes to existing detectors.
 - **Entries:** Each entry carries version, added and updated. The entry version goes up by 0.1 when its definition, fix or detection changes; wording and source fixes update the date only.
 - **IDs:** Pattern ids and codes are permanent. A retired pattern keeps its code and is marked retired, never reused.
+
+## v1.12.0 — 2026-12-08
+
+Library grows from 566 to 575 patterns.
+
+Agent oversight batch 3: nine patterns from the sightings research
+
+**Added**
+
+- B284 The Prompt That Never Came
+- B285 Out of the Sandbox
+- B286 Wrong Target
+- B287 Stale Snapshot Overwrite
+- B288 Runaway Fan-Out
+- B289 Crossed Sessions
+- B290 Planted Memory
+- B291 Self-Waking Loop
+- B292 Stale Task Revival
 
 ## v1.11.0 — 2026-12-07
 
