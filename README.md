@@ -2,7 +2,7 @@
 
 **AI products fail in patterns, not accidents.**
 
-An open, sourced library of how AI-built products go wrong, in how they look and in how their agents act. 566 patterns, each with what it looks like, why the tools produce it, what to do instead, and its sources.
+An open, sourced library of how AI-built products go wrong, in how they look and in how their agents act. 575 patterns, each with what it looks like, why the tools produce it, what to do instead, and its sources.
 
 Browse it at [sloppatterns.com](https://sloppatterns.com).
 
@@ -10,18 +10,18 @@ Browse it at [sloppatterns.com](https://sloppatterns.com).
 
 ## What is in the library
 
-- **566 patterns** with permanent codes: 290 about how a product looks (codes starting with `A`) and 276 about how it behaves (codes starting with `B`).
-- **1,215 source links.** 454 entries cite published sources, 86 are marked practitioner-observed, and 26 are marked evidence needed. Every entry says which.
-- **[Agent oversight](https://sloppatterns.com/#oversight):** 74 patterns on how people stay in control of AI agents, in the order a person meets them. Each stage opens with what to do instead.
+- **575 patterns** with permanent codes: 290 about how a product looks (codes starting with `A`) and 285 about how it behaves (codes starting with `B`).
+- **1,253 source links.** 458 entries cite published sources, 91 are marked practitioner-observed, and 26 are marked evidence needed. Every entry says which.
+- **[Agent oversight](https://sloppatterns.com/#oversight):** 83 patterns on how people stay in control of AI agents, in the order a person meets them. Each stage opens with what to do instead.
 
   | Stage | The question | Patterns |
   |---|---|---|
-  | Scope | What may the agent touch? | 9 |
-  | Approve | When must it ask? | 18 |
-  | Act | What does it do when it isn't sure? | 18 |
-  | Watch and stop | Can a person see it and stop it? | 10 |
+  | Scope | What may the agent touch? | 11 |
+  | Approve | When must it ask? | 19 |
+  | Act | What does it do when it isn't sure? | 22 |
+  | Watch and stop | Can a person see it and stop it? | 11 |
   | Receipt | What did it do? | 9 |
-  | Undo and escalate | Can it be reversed, and who gets called? | 10 |
+  | Undo and escalate | Can it be reversed, and who gets called? | 11 |
 
 - **Research notes** with public methods and data: [The Same Page](https://sloppatterns.com/research/the-same-page) (4,725 Show HN launch pages, 2016 to 2026) and [Half the Hunt](https://sloppatterns.com/research/half-the-hunt) (1,248 top Product Hunt launches).
 
@@ -42,7 +42,7 @@ Your coding agent calls `check_design` on the UI it writes and fixes what it fin
 Every pattern has a stable code (for example `A10`) and a stable URL (`https://sloppatterns.com/#gradient-text-headline`). Codes never change meaning. When an entry is revised, its `version` and `updated` fields change.
 
 - **All patterns as data:** [`taxonomy.json`](https://sloppatterns.com/taxonomy.json) and [`patterns.json`](patterns.json).
-- **What is checked automatically:** 102 patterns are marked as checkable from code, using the 104 rules in [`api/rules.js`](api/rules.js). In an October 2026 audit, 57 of those rules were right at least 80% of the time on fresh pages. Only those report as detected on whole pages; the rest report as worth a look. The other 464 patterns need a person to judge.
+- **What is checked automatically:** 102 patterns are marked as checkable from code, using the 104 rules in [`api/rules.js`](api/rules.js). In an October 2026 audit, 57 of those rules were right at least 80% of the time on fresh pages. Only those report as detected on whole pages; the rest report as worth a look. The other 473 patterns need a person to judge.
 - **Command line:** a checker lives in [`cli/`](cli/). It is not on npm yet.
 - **Changes:** [`CHANGELOG.md`](CHANGELOG.md). The library version is semantic; pattern codes and ids are permanent.
 
