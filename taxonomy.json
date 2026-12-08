@@ -1,11 +1,11 @@
 {
  "name": "Slop Patterns taxonomy",
- "version": "1.9.0",
- "released": "2026-11-23",
+ "version": "1.10.0",
+ "released": "2026-11-30",
  "license": "MIT",
  "url": "https://sloppatterns.com",
  "cite": "https://github.com/pavithralamahewa/slop-patterns/blob/main/CITATION.cff",
- "count": 562,
+ "count": 564,
  "checkedAutomatically": 101,
  "patterns": [
   {
@@ -14376,6 +14376,56 @@
     {
      "t": "Understanding SC 1.4.13: Content on Hover or Focus",
      "u": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+    }
+   ]
+  },
+  {
+   "code": "A287",
+   "id": "the-theme-you-can-t-hand-back",
+   "name": "The Theme You Can't Hand Back",
+   "category": "Colour",
+   "track": "surface",
+   "harm": "Accessibility",
+   "detection": "needs a person",
+   "url": "https://sloppatterns.com/#the-theme-you-can-t-hand-back",
+   "version": "1.0",
+   "added": "2026-11-30",
+   "updated": "2026-11-30",
+   "oneLiner": "A sun and moon toggle that saves light or dark for good, with no way back to following the system setting.",
+   "fix": "Follow the system theme by default and set color-scheme: light dark on the root with a color-scheme meta tag in the head. If you add a control, make sure it can return to System, for example a Light, Dark, System choice in settings. Apply any saved choice in a small inline script before first paint, and listen for the storage event so open tabs stay in sync.",
+   "sources": [
+    {
+     "t": "Top 10 things AI gets wrong in web development",
+     "u": "https://developer.chrome.com/blog/top-10-things-ai-gets-wrong-in-web-dev"
+    },
+    {
+     "t": "Dark mode toggles | Modern Web Guidance",
+     "u": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/dark-mode-toggle"
+    }
+   ]
+  },
+  {
+   "code": "A288",
+   "id": "the-100vh-hero",
+   "name": "The 100vh Hero",
+   "category": "Mobile",
+   "track": "surface",
+   "harm": "Clarity",
+   "detection": "needs a person",
+   "url": "https://sloppatterns.com/#the-100vh-hero",
+   "version": "1.0",
+   "added": "2026-11-30",
+   "updated": "2026-11-30",
+   "oneLiner": "A full screen hero sized in vh that hides its own button under the phone's toolbar and jumps when you start to scroll.",
+   "fix": "Size full screen sections with svh, or min-height with svh, so they fit the screen with toolbars showing. Use dvh only when you want the layout to resize as the toolbar moves, and keep vh as a fallback for old browsers. Do not pin the key action to the bottom edge of a full height block. Check on a real phone, not only the desktop preview.",
+   "sources": [
+    {
+     "t": "Top 10 things AI gets wrong in web development",
+     "u": "https://developer.chrome.com/blog/top-10-things-ai-gets-wrong-in-web-dev"
+    },
+    {
+     "t": "When 100vh Lies: Fixing Mobile Viewport Issues",
+     "u": "https://blog.openreplay.com/fix-100vh-mobile-viewport/"
     }
    ]
   }
