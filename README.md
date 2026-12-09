@@ -43,7 +43,7 @@ Every pattern has a stable code (for example `A10`) and a stable URL (`https://s
 
 - **All patterns as data:** [`taxonomy.json`](https://sloppatterns.com/taxonomy.json) and [`patterns.json`](patterns.json).
 - **What is checked automatically:** 102 patterns are marked as checkable from code, using the 104 rules in [`api/rules.js`](api/rules.js). In an October 2026 audit, 57 of those rules were right at least 80% of the time on fresh pages. Only those report as detected on whole pages; the rest report as worth a look. The other 473 patterns need a person to judge.
-- **Command line:** a checker lives in [`cli/`](cli/). It is not on npm yet.
+- **Command line:** `npx slop-patterns check ./dist` checks local HTML with no network. `npx slop-patterns list` prints every pattern. See [`cli/`](cli/).
 - **Changes:** [`CHANGELOG.md`](CHANGELOG.md). The library version is semantic; pattern codes and ids are permanent.
 
 ## What is open and what is not
