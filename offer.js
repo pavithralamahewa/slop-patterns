@@ -1,6 +1,6 @@
 /* Paid ladder shared by the library home page and the research note.
-   Book a review goes through /api/pay. That sends people to the live
-   $349 Payment Link unless REVIEW_PAY_URL overrides it.
+   The AI-native audit goes through /api/pay. That sends people to the
+   15-minute call unless AUDIT_PAY_URL (a Stripe link) is set.
    Calls go to the 15-minute slot. UTMs identify the page and the tier. */
 (function () {
   var CAL = 'https://cal.com/precious-studio/15min';
@@ -19,7 +19,6 @@
 
   window.trackOffer = window.trackOffer || function () {};
 
-  var REVIEW_TURNAROUND = '2 business days';
 
   window.renderOffer = function (medium) {
     var m = medium === 'research' ? 'research' : 'home';
@@ -29,14 +28,13 @@
       + '<p class="who-name"><b>Pavithra Lamahewa</b>, Co-founder and UX Director at <a href="https://precious.studio/" target="_blank" rel="noopener">Precious Studio</a>. 13 years designing products.</p>'
       + '<p class="who-body">Slop Patterns is built from 4,725 archived Show HN launch pages, 1,248 top Product Hunt launches and 575 documented patterns, each with its sources. The nine rules counted in the research were checked by hand before anything was counted.</p>'
       + '<p class="who-links"><a href="/#p0" data-go="p0">How the library is made</a><a href="/research/the-same-page#audit">Research method</a><a href="https://www.linkedin.com/in/pavithralamahewa/" target="_blank" rel="noopener">LinkedIn</a><a href="https://precious.studio/" target="_blank" rel="noopener">precious.studio</a></p>'
-      + '<figure class="who-sample" data-slot="sample-review"><a href="/review-sample.jpg" target="_blank" rel="noopener"><img src="/review-sample.jpg" width="1200" height="760" loading="lazy" alt="A sample design review of our demo page, Plotline: three changes circled in red pen, listed in order of impact with the time each takes."></a><figcaption>What a review looks like. A sample, on our demo page.</figcaption></figure>'
       + '</div>'
-      + '<h2 class="maker-h">Reviews and design help from Precious Studio</h2>'
+      + '<h2 class="maker-h">Audits and design help from Precious Studio</h2>'
       + '<div class="offers">'
-      + row('Design review', '$349',
-          'Starts from a Slop Score scan of your page. A senior designer reviews it by hand, ranks your tells, and shows the fix for each: your three highest-impact changes, annotated, within ' + REVIEW_TURNAROUND + '. If they are not worth making, you get a full refund. The $349 comes off any Precious Studio project started within 30 days.',
-          '<a class="of-btn" data-cta="review" href="' + pay('review', m) + '">Book a review</a>')
-      + row('Design subscription', 'from $4,500/mo',
+      + row('AI-native audit', '$2,500 · one week',
+          'For teams that build with Claude, Cursor or Lovable. In one week we audit your product and how your team builds with AI, then show what to set up so it builds right: the design system in your code, the rules your AI follows, and the process around it. You get a ranked fix list, a 30-day plan and a fixed price for the setup. The $2,500 comes off the setup if you start within 60 days. If it isn\'t worth it, you get a full refund.',
+          '<a class="of-btn" data-cta="audit" href="' + pay('audit', m) + '">Book a 15-minute call</a>')
+      + row('Design subscription', 'from $7,500/mo',
           'A dedicated senior designer from Precious Studio on your product, without hiring or a long commitment. The same named person every month, inside your tools. <button type="button" class="of-more" data-offer="more" aria-expanded="false">How it works</button>',
           '<a class="of-btn ghost" data-cta="subscription" href="' + cal('subscription', m) + '">Book a 15-minute call</a>',
           how())
@@ -49,7 +47,7 @@
             + '<div class="of-send"><button type="submit" class="of-btn">Subscribe</button><p class="of-note" role="status"></p></div>'
           + '</form>')
       + '</div>'
-      + '<p class="of-more-studio">Need more than a review? <a href="https://precious.studio/" target="_blank" rel="noopener">Precious Studio</a> also redesigns single pages and key flows.</p>'
+      + '<p class="of-more-studio">Need a page or flow redesigned? <a href="https://precious.studio/" target="_blank" rel="noopener">Precious Studio</a> also redesigns single pages and key flows.</p>'
       + '</section>';
   };
 
@@ -61,8 +59,8 @@
   function how() {
     return '<div class="of-sub" hidden>'
       + '<div class="of-lanes">'
-      + '<div><b>1 lane · $4,500/mo</b><span>One active request at a time. When it ships, the next one starts.</span></div>'
-      + '<div><b>2 lanes · $7,500/mo</b><span>Two requests moving in parallel, for teams shipping on more than one front.</span></div>'
+      + '<div><b>1 lane</b><span>One active request at a time. When it ships, the next one starts.</span></div>'
+      + '<div><b>2 lanes</b><span>Two requests moving in parallel, for teams shipping on more than one front.</span></div>'
       + '</div>'
       + '<ul class="of-facts">'
       + '<li><b>Specialists included.</b> Motion and illustration join on demand and share your lanes.</li>'
@@ -85,7 +83,7 @@
 
     var cta = e.target.closest && e.target.closest('[data-cta]');
     if (cta) {
-      var name = { review: 'cta_review', feelpack: 'cta_feelpack', subscription: 'cta_subscription' }[cta.getAttribute('data-cta')];
+      var name = { audit: 'cta_audit', review: 'cta_review', feelpack: 'cta_feelpack', subscription: 'cta_subscription' }[cta.getAttribute('data-cta')];
       if (name) window.trackOffer(name);
     }
 
