@@ -25097,6 +25097,7 @@ function buildRail(){
     + '<div class="railfoot">'
     + '<a href="#submit" data-go="submit">Submit a pattern</a>'
     + '<a href="#newsletter" data-go="newsletter">Newsletter</a>'
+    + '<a href="/score/feedback?from=library">Feedback</a>'
     + '<span class="cc">By <a href="#p0" data-go="p0">Pavithra Lamahewa</a>, Precious Studio · <a href="https://github.com/pavithralamahewa/slop-patterns">Library MIT on GitHub</a>. Scanner code is not open. · <a href="/privacy">Privacy</a></span></div>';
   navIn.insertAdjacentHTML('beforeend', html);
   railnav = navIn.querySelector('.railnav');
