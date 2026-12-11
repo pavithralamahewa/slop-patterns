@@ -2,7 +2,7 @@
 
 **AI products fail in patterns, not accidents.**
 
-An open, sourced library of how AI-built products go wrong, in how they look and in how their agents act. 575 patterns, each with what it looks like, why the tools produce it, what to do instead, and its sources.
+An open, sourced library of how AI-built products go wrong, in how they look and in how their agents act. 580 patterns, each with what it looks like, why the tools produce it, what to do instead, and its sources.
 
 Browse it at [sloppatterns.com](https://sloppatterns.com).
 
@@ -10,7 +10,7 @@ Browse it at [sloppatterns.com](https://sloppatterns.com).
 
 ## What is in the library
 
-- **575 patterns** with permanent codes: 290 about how a product looks (codes starting with `A`) and 285 about how it behaves (codes starting with `B`).
+- **580 patterns** with permanent codes: 295 about how a product looks (codes starting with `A`) and 285 about how it behaves (codes starting with `B`).
 - **1,253 source links.** 458 entries cite published sources, 91 are marked practitioner-observed, and 26 are marked evidence needed. Every entry says which.
 - **[Agent oversight](https://sloppatterns.com/#oversight):** 83 patterns on how people stay in control of AI agents, in the order a person meets them. Each stage opens with what to do instead.
 
