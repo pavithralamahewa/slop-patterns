@@ -1,6 +1,6 @@
-/* Book a review. The live $349 Payment Link is the destination.
-   REVIEW_PAY_URL or NEXT_PUBLIC_REVIEW_PAY_URL can replace it (https only).
-   Feel Pack and the subscription stay on the 15-minute call. */
+/* The AI-native audit ($2,500). Goes to the 15-minute call until AUDIT_PAY_URL
+   (a Stripe Payment Link, https only) is set. The subscription stays on the call.
+   Old ?tier=review links now land on the audit too; the $349 review is retired. */
 const CAL = 'https://cal.com/precious-studio/15min';
 const DEFAULT_REVIEW_PAY_URL = 'https://buy.stripe.com/bJeeVeb5G6Tv2mP6IG7Vm00';
 
@@ -21,9 +21,9 @@ function mediumOf(q) {
 }
 
 function tierOf(q) {
-  const t = q.get('tier') || q.get('utm_content') || 'review';
-  if (t === 'feelpack' || t === 'subscription' || t === 'review' || t === 'firstlook') return t;
-  return 'review';
+  const t = q.get('tier') || q.get('utm_content') || 'audit';
+  if (t === 'subscription' || t === 'audit') return t;
+  return 'audit';
 }
 
 function withUtm(target, medium, tier) {
@@ -40,11 +40,11 @@ function buildLocation(env, search) {
   const q = new URLSearchParams(search || '');
   const medium = mediumOf(q);
   const tier = tierOf(q);
-  if (tier === 'feelpack' || tier === 'subscription') {
+  if (tier === 'subscription') {
     return withUtm(CAL, medium, tier);
   }
-  const override = httpsUrl(env && (env.REVIEW_PAY_URL || env.NEXT_PUBLIC_REVIEW_PAY_URL));
-  return withUtm(override || DEFAULT_REVIEW_PAY_URL, medium, 'review');
+  const override = httpsUrl(env && env.AUDIT_PAY_URL);
+  return withUtm(override || CAL, medium, 'audit');
 }
 
 module.exports = function pay(req, res) {

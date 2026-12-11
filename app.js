@@ -24404,7 +24404,7 @@ function renderIndex(){
     <p class="lede">A field guide to how AI-built products go wrong, in how they look and how their agents act.</p>
     <div class="cta"><button class="btn btn-a" data-scroll="1">Browse the library</button><a class="btn btn-b" href="#oversight" data-go="oversight">Agent oversight</a></div>
     <p class="byline">By <a href="#p0" data-go="p0">Pavithra Lamahewa</a>, Co-founder and UX Director at Precious Studio. ${DATA.length} patterns, each with its sources and an evidence tier.</p>
-    <p class="reviewline"><a href="#review" data-go="review">Get a review</a> from the designer behind this research.</p>
+    <p class="reviewline"><a href="#review" data-go="review">Get an audit</a> from the designer behind this research.</p>
     <p class="newnote"><a href="/research/half-the-hunt">New research: Half the Hunt. 54% of top Product Hunt launches carry an AI-era design tell →</a></p>
     </div>
     ${specimenBoard()}
