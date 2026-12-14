@@ -4096,6 +4096,9 @@ const RULES = [
       if (!n || depth > 3 || /^(img|svg|picture|video|nav|ul|ol|form|input|button|h1|h2|h3|br|hr)$/.test(n.tag) || D.hidden(n) || n.cls.some(k => /nav|menu|logo|brand/i.test(k)) || D.desc(n, x => x.tag === 'a').length > 1) return null;
       const t = D.text(n), w = D.words(t);
       if (!t || w < 1 || w > 6 || t.length > 60) return null;
+      // A link to the product's own code or model repo (e.g. a "GitHub" button) is navigation, not an announcement badge.
+      const lk = n.tag === 'a' ? n : D.desc(n, x => x.tag === 'a')[0];
+      if ((lk && /\bhref\s*=\s*["']https?:\/\/(?:www\.)?(?:github\.com|gitlab\.com|codeberg\.org|huggingface\.co)\//i.test(lk.a)) || /^(?:star (?:us )?on )?git(?:hub|lab)(?: [\d.,]+k?)?$/i.test(t)) return null;
       const r = radius(n);
       if (r && surface(n) && fsz(n) <= 14.5) return { n, t, r };
       const ks = n.kids.filter(k => k.tag !== 'br');
