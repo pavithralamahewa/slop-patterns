@@ -25111,10 +25111,10 @@ function buildSearch(host){
 
   function cycle(){
     if(document.activeElement === input || input.value) return;
-    input.placeholder = 'Ask, or paste code/URL';
+    input.placeholder = 'Ask or paste a URL';
   }
   cycle();
-  input.addEventListener('blur', function(){ if(!input.value) input.placeholder = 'Ask, or paste code/URL'; });
+  input.addEventListener('blur', function(){ if(!input.value) input.placeholder = 'Ask or paste a URL'; });
 
   function run(){
     var v = input.value.trim();
