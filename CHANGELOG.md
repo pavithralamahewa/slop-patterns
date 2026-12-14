@@ -1,12 +1,23 @@
 # Slop Patterns — changelog
 
-Current: **v1.13.0** (2026-12-11). Machine-readable: `/library.json`. Also available from the MCP server as the `changelog` tool.
+Current: **v1.14.0** (2026-12-14). Machine-readable: `/library.json`. Also available from the MCP server as the `changelog` tool.
 
 ## How versions work
 
 - **Library:** Semantic. MAJOR when a pattern is removed or its id changes. MINOR when patterns or detectors are added. PATCH for wording, sources and fixes to existing detectors.
 - **Entries:** Each entry carries version, added and updated. The entry version goes up by 0.1 when its definition, fix or detection changes; wording and source fixes update the date only.
 - **IDs:** Pattern ids and codes are permanent. A retired pattern keeps its code and is marked retired, never reused.
+
+## v1.14.0 — 2026-12-14
+
+Library grows from 580 to 582 patterns.
+
+Public pages served as an empty HTML shell that crawlers and link previews cannot read, and hidden aria-labels that replace the visible words voice control users say.
+
+**Added**
+
+- B293 The Empty Shell
+- A296 The Label You Can't Say
 
 ## v1.13.0 — 2026-12-11
 

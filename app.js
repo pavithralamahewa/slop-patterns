@@ -22437,6 +22437,90 @@ const DATA=[
   "added": "2026-12-11",
   "updated": "2026-12-11",
   "detect": "judgement"
+ },
+ {
+  "id": "the-empty-shell",
+  "name": "The Empty Shell",
+  "track": "behavioral",
+  "group": "Motion & performance",
+  "category": "Performance",
+  "harm": "Clarity",
+  "origin": "Tool default",
+  "oneLiner": "The page looks finished in a browser, but the HTML it actually sends is one empty div, so search engines, AI search and link previews see nothing.",
+  "looksLike": "The site looks complete when you open it. Paste its link into Slack or LinkedIn and the preview is blank or shows the same generic title for every page. View the page source and there is no text at all, only a div with the id root and a script tag. Weeks later the pages are still missing from Google, and AI search tools describe the business as if they had never read the site.",
+  "why": "App builders and coding agents start from a single page React template that draws everything in the browser with JavaScript, because that is the most common setup in their examples and the preview runs in a real browser where it works. Crawlers, AI bots and preview services read the first HTML response, and many of them never run the script.",
+  "who": "Small businesses and founders whose marketing site, blog or product pages were built in an app builder and who rely on search, AI answers or shared links to be found.",
+  "theFix": "Serve public pages as finished HTML: use server side rendering or static generation for the landing, pricing, about and blog pages, and keep client only rendering for screens behind a login. Give every page its own title and description in that HTML. Before launch, fetch each public URL without a browser and check that a sentence of real body text is in the response.",
+  "heur": "Fetch a public URL with curl and search the response for a sentence from the visible page. Flag when the body holds only an empty div with an id like root or app and a script tag, or when every route returns the same title. Human review: paste the link into a chat app and check the preview.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Building apps using TanStack Start (Lovable blog)",
+    "u": "https://lovable.dev/blog/building-apps-using-tanstack-start"
+   },
+   {
+    "t": "Upgrade a project to TanStack Start (Lovable documentation)",
+    "u": "https://docs.lovable.dev/features/upgrade-to-tanstack-start"
+   },
+   {
+    "t": "Why Your Vibe-Coded Website Isn't Showing Up in AI Search",
+    "u": "https://prerender.io/blog/vibe-coded-website-invisible-in-ai-search/"
+   },
+   {
+    "t": "The 'vibe coding' bubble has a rendering problem nobody is talking about",
+    "u": "https://dev.to/juanauriti/the-vibe-coding-bubble-has-a-rendering-problem-nobody-is-talking-about-2db9"
+   }
+  ],
+  "code": "B293",
+  "rel": [
+   "blank-tab-blank-preview",
+   "the-megabyte-bundle",
+   "everything-is-200"
+  ],
+  "tier": "sourced",
+  "observed": "Lovable said in June 2026 that its builder had produced client side rendered single page apps that sent a near empty HTML shell on first request, with generic link previews, and moved new projects to server rendering from May 13, 2026. SEO and prerendering guides in 2026 describe the same default in Bolt and other builders, and older builder projects keep it until they are upgraded.",
+  "version": "1.0",
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "detect": "judgement"
+ },
+ {
+  "id": "the-label-you-can-t-say",
+  "name": "The Label You Can't Say",
+  "track": "surface",
+  "group": "Accessibility",
+  "category": "Accessibility",
+  "harm": "Accessibility",
+  "origin": "Model",
+  "oneLiner": "A button or link shows one set of words, but a hidden aria-label gives it a different name, so saying what you see does nothing.",
+  "looksLike": "The logo link reads the site name, but its hidden name is Go to course catalog. A button says Save, but it is named Save changes to project settings, and a nav link reading Pricing is named Navigate to pricing section. Someone using voice control says click Pricing and nothing happens, and a screen reader user hears words that do not match what a sighted colleague is pointing at.",
+  "why": "Models add aria-label to controls to look thorough about accessibility, and they write it as a helpful description instead of copying the visible text. An aria-label replaces the visible words as the control's name rather than adding to them, and nothing in the visual preview shows the mismatch.",
+  "who": "People who use voice control such as Voice Control, Voice Access or Dragon, screen reader users working alongside sighted people, and AI agents that find controls by their name.",
+  "theFix": "Do not put aria-label on a control that already has visible text; let the text name it. If extra context is needed, keep the visible words first and whole in the name, or add it with aria-describedby. Keep aria-label for icon only buttons, and use the word people would say.",
+  "heur": "For every button and link with visible text, compare the text to its accessible name and flag when the name does not contain the visible words, which is what the axe rule label-content-name-mismatch checks. Human review: turn on voice control and say click followed by each visible label.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Can Vibe Coding Produce Accessible Websites: An Empirical Study on LLM Coding Agents and Skills",
+    "u": "https://arxiv.org/abs/2611.29822"
+   },
+   {
+    "t": "aria-label is a code smell",
+    "u": "https://ericwbailey.website/published/aria-label-is-a-code-smell/"
+   }
+  ],
+  "code": "A296",
+  "rel": [
+   "nameless-icon-buttons",
+   "the-clickable-div",
+   "placeholder-as-label"
+  ],
+  "tier": "sourced",
+  "observed": "In a November 2026 study of 90 websites built end to end by coding agents (Codex, Claude Code and OpenCode with several models), 36 failed WCAG 2.5.3 Label in Name, including a brand link whose accessible name was Go to course catalog. It was the fourth most common failure, after contrast, missing names and structure.",
+  "version": "1.0",
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "detect": "judgement"
  }
 ];
 var ART={};
@@ -23995,7 +24079,7 @@ Object.assign(ART, {
 /* ===== MCP landing page ===== */
 const MCP_ENDPOINT = 'https://sloppatterns.com/mcp';
 
-const LIB_VERSION = '1.13.0';
+const LIB_VERSION = '1.14.0';
 const dmy = s => { const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const [y,m,d]=String(s).split('-'); return (+d)+' '+M[+m-1]+' '+y; };
 const DETECTED = ['a1','a2','a3','a6','a7','a8','a10','a12','a15','a16','a18','a19','b31','b32','b34','a20','a22','a25','a36','a37','a40','a43','a44','a45','a46','a47','a48','b118','b122','b123','b115','b117','b119','b124','b134','b135','b137','b131','b133','a32','a23','a24','a38','a49','a50','a51','a52','a53','a54','a55','a56','a57','a58','a59','a60','a61','a62','a63','a64','a65','a66','a69','a71','a9','a26','a11','a27','a28','a29','a30','a35','a67','a21','a13','a5','a41','a42','a14','b89','b104','b109','b125','b169','b182','a73','a74','a76','a77','a78','a79','a81','a82','a83','a88','a90','a92','b164','a89','b166','b168','b170','b179','b180','b181'];
 /* rules whose pattern is in this library; counts of patterns use this, counts of rules use DETECTED */
