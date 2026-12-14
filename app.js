@@ -3988,7 +3988,7 @@ const DATA=[
   "looksLike": "Interface elements use easing with a control point outside 0-1, such as cubic-bezier(.68,-.55,.27,1.55) or 'easeOutBack', so a dropdown shoots past its resting place and settles. Unlike A37 Bounce On Hover, this is not limited to hover.",
   "why": "Overshoot curves are named presets in every animation library and a quick way to make a demo feel 'alive'. In a tool used all day, the same flourish becomes delay and wobble.",
   "who": "Everyone using the interface repeatedly; people sensitive to motion most.",
-  "theFix": "ease-out for things arriving, ease-in for things leaving. Keep overshoot for illustration and play, and turn motion off under prefers-reduced-motion.",
+  "theFix": "ease-out for things arriving, ease-in for things leaving. A little overshoot is fine for illustration, play and a celebration moment on a playful consumer brand; never on menus, panels, forms or anything used all day. Turn motion off under prefers-reduced-motion.",
   "heur": "cubic-bezier() with a y control point below -0.15 or above 1.15, or named back/elastic/bounce easings in code.",
   "sightings": "",
   "sources": [
@@ -4009,9 +4009,9 @@ const DATA=[
   "tier": "practitioner-observed",
   "observed": "",
   "detect": "code",
-  "version": "1.0",
+  "version": "1.1",
   "added": "2026-09-22",
-  "updated": "2026-09-22"
+  "updated": "2026-12-11"
  },
  {
   "id": "same-words-twice",
@@ -22227,6 +22227,216 @@ const DATA=[
   "added": "2026-12-08",
   "updated": "2026-12-08",
   "detect": "judgement"
+ },
+ {
+  "id": "the-explainer-line-under-every-heading",
+  "name": "The Explainer Line Under Every Heading",
+  "track": "surface",
+  "group": "Copy",
+  "category": "Copy",
+  "harm": "Clarity",
+  "origin": "Model",
+  "oneLiner": "Every section heading gets a grey sentence underneath that explains the heading, whether or not it needs one.",
+  "looksLike": "'Features' over 'Everything you need to manage your work in one place.' 'Pricing' over 'Simple, transparent pricing for teams of every size.' 'FAQ' over 'Answers to the questions we hear most.' The pattern repeats down the whole page, and inside the product too: every card title and settings group gets its own line of explanation.",
+  "why": "Models write a section as a unit of heading plus summary plus content, so the summary appears even when the heading already says it all. Section templates in page builders also ship with a subtitle slot that the model fills every time.",
+  "who": "Readers scanning the page, who read every idea twice; the page, which gets longer and says less per heading.",
+  "theFix": "Keep a subtitle only where it adds a fact the heading cannot carry: a number, a limit, who it is for. Delete the rest. Most sections read better with a heading that is a full sentence and no subtitle at all.",
+  "heur": "Share of h2 and h3 headings followed directly by a short paragraph or subtitle element. Above 80% of headings on one page is a strong signal; check whether those lines add a fact or restate the heading.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Slop Patterns research note 03: Most anti-slop advice is wrong",
+    "u": "https://sloppatterns.com/research/most-anti-slop-advice-is-wrong.html"
+   },
+   {
+    "t": "Taylor Finley, LLM UI Smells (performative copy and over-explaining)",
+    "u": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+   },
+   {
+    "t": "Simon Willison, LLM UI Smells and how to avoid them (Dec 7, 2026)",
+    "u": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
+   }
+  ],
+  "code": "A291",
+  "rel": [
+   "same-words-twice",
+   "same-section-different-words",
+   "the-app-that-keeps-selling"
+  ],
+  "tier": "sourced",
+  "observed": "In our December 2026 copy study, 47% of 97 AI-built landing pages had a subtitle under 80% or more of their section headings, against 12% of 91 curated pages. The median share of headings with a subtitle was 75% on AI-built pages and 33% on curated ones.",
+  "version": "1.0",
+  "added": "2026-12-11",
+  "updated": "2026-12-11",
+  "detect": "judgement"
+ },
+ {
+  "id": "helper-text-that-repeats-the-label",
+  "name": "Helper Text That Repeats The Label",
+  "track": "surface",
+  "group": "Input & feedback",
+  "category": "Forms",
+  "harm": "Clarity",
+  "origin": "Model",
+  "oneLiner": "The grey line under a form field says what the label already said: 'Email' over 'Enter your email address'.",
+  "looksLike": "'Full name' over 'Please enter your full name.' 'Company' over 'The name of your company.' 'Password' over 'Your password.' Every field has helper text, and almost none of it tells you anything you did not know from the label: no format, no limit, no reason it is asked.",
+  "why": "Form components ship with a helper text slot, and a model asked to make a form 'user friendly' fills every slot. With no real rule to explain, it paraphrases the label.",
+  "who": "Everyone filling in the form, who reads twice as much; screen reader users most, because the label and the repeat are both announced for every field.",
+  "theFix": "Write helper text only when there is something the label cannot say: a format ('DD MM YYYY'), a limit ('8 or more characters'), or why you ask ('We only use this for receipts'). Otherwise leave it out.",
+  "heur": "Helper or hint text whose content words are mostly the label's words, or which starts 'Enter your' or 'Please enter' followed by the label.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Cognite Aura design system: Helper text ('Don't write helper text that just restates the label')",
+    "u": "https://docs.cognite.com/aura-design-system/primitives/helper-text"
+   },
+   {
+    "t": "PatternFly: Helper text design guidelines",
+    "u": "https://www.patternfly.org/components/helper-text/design-guidelines"
+   },
+   {
+    "t": "DWP Design System: Hint text",
+    "u": "https://design-system.dwp.gov.uk/guidance/hint-text/"
+   }
+  ],
+  "code": "A292",
+  "rel": [
+   "placeholder-as-label",
+   "same-words-twice",
+   "errors-nobody-announces"
+  ],
+  "tier": "practitioner-observed",
+  "observed": "Seen repeatedly in forms built with AI app builders while preparing this library. Design system guidance from Cognite and PatternFly names the problem directly.",
+  "version": "1.0",
+  "added": "2026-12-11",
+  "updated": "2026-12-11",
+  "detect": "judgement"
+ },
+ {
+  "id": "the-narrated-interface",
+  "name": "The Narrated Interface",
+  "track": "surface",
+  "group": "Copy",
+  "category": "Copy",
+  "harm": "Clarity",
+  "origin": "Model",
+  "oneLiner": "Screens describe themselves to you: 'Here you can see all your projects. Click a project to open it.'",
+  "looksLike": "A dashboard opens with 'This is your dashboard, where you can view your key metrics at a glance.' A table sits under 'Below you will find a list of your invoices.' Buttons have a sentence next to them that explains the button. The interface reads like a tour guide talking over something you can already see.",
+  "why": "Models explain by default, and the prompt usually describes each screen ('a page where users can see their projects'). That description leaks into the screen as copy.",
+  "who": "Every user after their first visit, who has to read past the narration to reach the thing; screen reader users, who hear it on every page.",
+  "theFix": "Delete sentences that describe what is visible. Use the space for what is not visible: what changed since last time, what needs attention, what happens if you press the button.",
+  "heur": "Text near the top of an app screen that starts with 'Here you can', 'This is your', 'Below you will find', 'Use this page to' or 'Click' followed by the name of a visible element.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Taylor Finley, LLM UI Smells (context leakage, hints that repeat the button)",
+    "u": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+   },
+   {
+    "t": "Irina Silyanova, How to improve your microcopy (Smashing Magazine, 2024)",
+    "u": "https://www.smashingmagazine.com/2024/06/how-improve-microcopy-ux-writing-tips-non-ux-writers"
+   },
+   {
+    "t": "Chinwe Uzegbu, AI is fast at UX copy, that's exactly the problem (LogRocket, 2026)",
+    "u": "https://blog.logrocket.com/ux-design/ai-ux-writing-where-it-works-and-fails/"
+   }
+  ],
+  "code": "A293",
+  "rel": [
+   "the-app-that-keeps-selling",
+   "the-brief-read-aloud",
+   "same-words-twice"
+  ],
+  "tier": "practitioner-observed",
+  "observed": "Seen repeatedly in dashboards and settings screens made with AI app builders while preparing this library.",
+  "version": "1.0",
+  "added": "2026-12-11",
+  "updated": "2026-12-11",
+  "detect": "judgement"
+ },
+ {
+  "id": "submit-ok-continue",
+  "name": "Submit, OK, Continue",
+  "track": "surface",
+  "group": "Components",
+  "category": "Components",
+  "harm": "Clarity",
+  "origin": "Model",
+  "oneLiner": "Buttons inside the product say 'Submit', 'OK', 'Yes' or 'Continue' instead of what they will do.",
+  "looksLike": "A dialog asks 'Are you sure?' with 'Yes' and 'No'. A form that books a meeting ends in 'Submit'. A delete confirmation says 'OK'. A three step flow has 'Continue' on every step, including the one that charges your card.",
+  "why": "Generic labels are the most common button text in training data and in component examples. Naming the action needs knowledge of what the form does, which the model often does not keep in view when it writes the button.",
+  "who": "Anyone deciding whether to press, especially on destructive or paid actions; screen reader users moving between buttons out of context.",
+  "theFix": "Start the label with a verb that names the result: 'Book the call', 'Delete 3 files', 'Pay $40'. Make the label in a confirmation dialog repeat the action in the question.",
+  "heur": "Button text that is exactly Submit, OK, Yes, No, Continue, Confirm or Done, on a form or dialog where a more specific action exists.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Anna Kaley, UI copy: UX guidelines for command names (NN/g)",
+    "u": "https://www.nngroup.com/articles/ui-copy/"
+   },
+   {
+    "t": "Splunk Style Guide: Button labels",
+    "u": "https://help.splunk.com/en/splunk-style-guide/ui-text-guidelines/button-labels"
+   },
+   {
+    "t": "Chinwe Uzegbu, AI is fast at UX copy, that's exactly the problem (LogRocket, 2026)",
+    "u": "https://blog.logrocket.com/ux-design/ai-ux-writing-where-it-works-and-fails/"
+   }
+  ],
+  "code": "A294",
+  "rel": [
+   "get-started-learn-more",
+   "all-buttons-are-primary",
+   "three-almost-same-buttons"
+  ],
+  "tier": "sourced",
+  "observed": "",
+  "version": "1.0",
+  "added": "2026-12-11",
+  "updated": "2026-12-11",
+  "detect": "judgement"
+ },
+ {
+  "id": "one-action-three-names",
+  "name": "One Action, Three Names",
+  "track": "surface",
+  "group": "Copy",
+  "category": "Copy",
+  "harm": "Clarity",
+  "origin": "Model",
+  "oneLiner": "The same action or object goes by different names on different screens: Delete, Remove and Trash; Workspace, Project and Space.",
+  "looksLike": "The list says 'Remove', the detail page says 'Delete' and the toast says 'Moved to trash'. Settings call it a workspace, the sidebar calls it a project and the invite email calls it a team. Each screen is fine on its own; together they make you wonder whether these are different things.",
+  "why": "Each screen is generated in its own prompt, so the model picks a fitting synonym each time. Nothing keeps a shared list of terms between generations.",
+  "who": "Users trying to learn the product, who cannot tell whether two words mean two things; support teams, who have to explain it.",
+  "theFix": "Keep a short word list for the product: one name for each object and each action. Put it in the rules your AI tool reads, and search the code for the synonyms before release.",
+  "heur": "Across the screens of one product, more than one of these sets used for the same control: delete/remove/trash, edit/modify/change, create/new/add, workspace/project/space/team.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Rachel Krause, Maintain consistency and adhere to standards, usability heuristic 4 (NN/g)",
+    "u": "https://www.nngroup.com/articles/consistency-and-standards/"
+   },
+   {
+    "t": "Queensland Government Consistent User Experience Standard: Terminology",
+    "u": "https://www.forgov.qld.gov.au/communication-and-publishing/website-standards-guidelines-and-templates/consistent-user-experience-standard/module-4-online-forms/module-4-checkpoint-9-terminology"
+   },
+   {
+    "t": "ServiceNow Horizon Design System: Managing the words",
+    "u": "https://horizon.servicenow.com/guidelines/words/managing-the-words"
+   }
+  ],
+  "code": "A295",
+  "rel": [
+   "three-almost-same-buttons",
+   "the-synonym-carousel",
+   "regression-on-every-prompt"
+  ],
+  "tier": "practitioner-observed",
+  "observed": "Seen repeatedly in apps built screen by screen with AI app builders while preparing this library. The consistency rule itself is long established.",
+  "version": "1.0",
+  "added": "2026-12-11",
+  "updated": "2026-12-11",
+  "detect": "judgement"
  }
 ];
 var ART={};
@@ -23785,7 +23995,7 @@ Object.assign(ART, {
 /* ===== MCP landing page ===== */
 const MCP_ENDPOINT = 'https://sloppatterns.com/mcp';
 
-const LIB_VERSION = '1.12.0';
+const LIB_VERSION = '1.13.0';
 const dmy = s => { const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const [y,m,d]=String(s).split('-'); return (+d)+' '+M[+m-1]+' '+y; };
 const DETECTED = ['a1','a2','a3','a6','a7','a8','a10','a12','a15','a16','a18','a19','b31','b32','b34','a20','a22','a25','a36','a37','a40','a43','a44','a45','a46','a47','a48','b118','b122','b123','b115','b117','b119','b124','b134','b135','b137','b131','b133','a32','a23','a24','a38','a49','a50','a51','a52','a53','a54','a55','a56','a57','a58','a59','a60','a61','a62','a63','a64','a65','a66','a69','a71','a9','a26','a11','a27','a28','a29','a30','a35','a67','a21','a13','a5','a41','a42','a14','b89','b104','b109','b125','b169','b182','a73','a74','a76','a77','a78','a79','a81','a82','a83','a88','a90','a92','b164','a89','b166','b168','b170','b179','b180','b181'];
 /* rules whose pattern is in this library; counts of patterns use this, counts of rules use DETECTED */
@@ -24887,6 +25097,7 @@ function buildRail(){
     + '<div class="railfoot">'
     + '<a href="#submit" data-go="submit">Submit a pattern</a>'
     + '<a href="#newsletter" data-go="newsletter">Newsletter</a>'
+    + '<a href="/score/feedback?from=library">Feedback</a>'
     + '<span class="cc">By <a href="#p0" data-go="p0">Pavithra Lamahewa</a>, Precious Studio · <a href="https://github.com/pavithralamahewa/slop-patterns">Library MIT on GitHub</a>. Scanner code is not open. · <a href="/privacy">Privacy</a></span></div>';
   navIn.insertAdjacentHTML('beforeend', html);
   railnav = navIn.querySelector('.railnav');

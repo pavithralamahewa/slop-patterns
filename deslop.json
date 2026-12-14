@@ -1,0 +1,692 @@
+{
+ "name": "Deslop moves",
+ "version": "1.0.0",
+ "released": "2026-12-11",
+ "about": "What to do instead. Moves taken from our December 2026 study of 126 curated and 163 AI-built websites and 542 Mobbin screens. Each move says what to do, the evidence, and a line you can paste into an AI tool.",
+ "source": "https://sloppatterns.com/research/most-anti-slop-advice-is-wrong",
+ "license": "MIT",
+ "count": 57,
+ "groups": [
+  "Defaults",
+  "Template",
+  "Images",
+  "Copy",
+  "Product screens"
+ ],
+ "moves": [
+  {
+   "code": "D1",
+   "id": "choose-the-heading-weight",
+   "group": "Defaults",
+   "name": "Choose the heading weight",
+   "do": "Set headlines at regular or medium weight and get emphasis from size. Keep bold for one place.",
+   "evidence": "Bold 700+ headlines on 75% of AI-built pages, 18% of curated pages.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Set display headings to weight 400 or 500 and make them larger instead of bolder. Use bold in at most one place per screen."
+  },
+  {
+   "code": "D2",
+   "id": "pick-a-typeface-on-purpose",
+   "group": "Defaults",
+   "name": "Pick a typeface on purpose",
+   "do": "Choose a display face that fits the brand and pair it with a plain text face. Keep Inter or Geist only if the brand chose it.",
+   "evidence": "Only default fonts on 43% of AI-built pages, 10% of curated. Inter as a main font on 62 of 163 AI-built pages, 6 of 126 curated.",
+   "fits": "both",
+   "replaces": [
+    "A2"
+   ],
+   "prompt": "Replace the default font with a display typeface chosen for this brand, paired with a plain text face. Do not use Inter, Geist or Poppins unless the brand already uses them."
+  },
+  {
+   "code": "D3",
+   "id": "set-your-own-easing",
+   "group": "Defaults",
+   "name": "Set your own easing",
+   "do": "Replace the framework default curve with one curve chosen for the product, used everywhere.",
+   "evidence": "Tailwind default cubic-bezier(0.4,0,0.2,1) on 87% of AI-built pages.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Replace cubic-bezier(0.4,0,0.2,1) and the default ease with one custom curve, for example cubic-bezier(0.2,0.7,0.2,1) for entrances, used consistently."
+  },
+  {
+   "code": "D4",
+   "id": "give-motion-room",
+   "group": "Defaults",
+   "name": "Give motion room",
+   "do": "Let larger moves take about 300ms. Keep 150ms only for tiny hover changes.",
+   "evidence": "Median transition 300ms on curated pages, 150ms on AI-built.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Use about 300ms for panels, images and section transitions; keep 120 to 150ms only for small hover colour changes. Respect prefers-reduced-motion."
+  },
+  {
+   "code": "D5",
+   "id": "commit-on-corners",
+   "group": "Defaults",
+   "name": "Commit on corners",
+   "do": "Pick one radius for the whole site and let the category decide it: sharp for fashion and editorial, 8 to 16px for fintech, health and travel.",
+   "evidence": "A quarter of curated pages use 2px or less and a quarter 25px or more; AI-built pages cluster at 8 to 16px. No curated brand site mixed sharp and rounded images.",
+   "fits": "both",
+   "replaces": [
+    "A75"
+   ],
+   "prompt": "Use one corner radius across cards, buttons, inputs and images, chosen for the brand category. Do not mix sharp and rounded images."
+  },
+  {
+   "code": "D6",
+   "id": "one-shadow-or-none",
+   "group": "Defaults",
+   "name": "One shadow or none",
+   "do": "Separate surfaces with space, hairlines or tone. Keep at most one soft shadow for things that float.",
+   "evidence": "Median 1 shadowed element per curated page, 8 per AI-built page.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Remove box shadows from cards and sections. Separate them with spacing, a 1px hairline or a tonal background. Keep one shadow only for menus and dialogs."
+  },
+  {
+   "code": "D7",
+   "id": "swap-the-default-icon-set",
+   "group": "Defaults",
+   "name": "Swap the default icon set",
+   "do": "Use fewer icons, or a set drawn for the brand. If you keep a library set, change its stroke and size to match the type.",
+   "evidence": "Lucide house style on 58% of AI-built pages, about 0% of curated.",
+   "fits": "both",
+   "replaces": [
+    "A73"
+   ],
+   "prompt": "Remove decorative icons from feature lists. Where icons are needed, use one set whose stroke matches the text weight, not default Lucide at 24px and stroke 2."
+  },
+  {
+   "code": "D8",
+   "id": "turn-off-gradient-text",
+   "group": "Defaults",
+   "name": "Turn off gradient text",
+   "do": "Set headlines in one solid colour. Use colour for one job, like a link or a mark.",
+   "evidence": "Gradient text on 25% of AI-built pages, 5% of curated.",
+   "fits": "both",
+   "replaces": [
+    "A10"
+   ],
+   "prompt": "Remove gradient and coloured accent words from headings. Headings are one solid ink colour."
+  },
+  {
+   "code": "D9",
+   "id": "neutral-page-accent-with-a-job",
+   "group": "Defaults",
+   "name": "Neutral page, accent with a job",
+   "do": "Keep 90 to 95% of the page neutral and use the accent for buttons, links, labels or data.",
+   "evidence": "About 120 of 158 product website sections on Mobbin use the accent this way.",
+   "fits": "both",
+   "replaces": [
+    "A1"
+   ],
+   "prompt": "Make the page neutral and use the single accent colour only for primary buttons, links and key data."
+  },
+  {
+   "code": "D10",
+   "id": "off-white-or-tinted-ground",
+   "group": "Defaults",
+   "name": "Off-white or tinted ground",
+   "do": "Use a warm off-white or a tint taken from the brand instead of pure white or pale blue.",
+   "evidence": "About 60% of the brand sites we read on Mobbin use an off-white or tinted ground.",
+   "fits": "brand",
+   "replaces": [],
+   "prompt": "Use an off-white or brand-tinted background instead of pure white or pale blue."
+  },
+  {
+   "code": "D11",
+   "id": "spacing-with-contrast",
+   "group": "Defaults",
+   "name": "Spacing with contrast",
+   "do": "Make the gap between sections 2.5 to 3 times the gap between items, so groups read as groups.",
+   "evidence": "Well-made iOS apps on Mobbin keep section gaps 2.5 to 3 times card gaps; cluttered ones shrink it to about 1x. 97% of AI-built web spacing sits on a 4px grid with even gaps.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Make section spacing 2.5 to 3 times the spacing between items inside a section. Avoid equal padding everywhere."
+  },
+  {
+   "code": "D12",
+   "id": "use-the-width",
+   "group": "Defaults",
+   "name": "Use the width",
+   "do": "Let the content column take 77 to 90% of the viewport, with reading text in a narrower column inside it.",
+   "evidence": "Left gutter at 1440px: 43px curated, 112px AI-built. Mobbin product sites use 77 to 90% of the viewport.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Widen the page container so content spans about 80 to 90% of the viewport; keep paragraphs at 60 to 75 characters per line."
+  },
+  {
+   "code": "T1",
+   "id": "index-rows-instead-of-icon-cards",
+   "group": "Template",
+   "name": "Index rows instead of icon cards",
+   "do": "Show features or services as full-width rows divided by hairlines, numbered or in a table.",
+   "evidence": "Icon-in-tinted-square grids on 57 of about 110 AI landing pages; curated sites almost never use them.",
+   "fits": "product",
+   "replaces": [
+    "A3"
+   ],
+   "prompt": "Replace the icon card grid with full-width rows separated by hairlines: a short title on the left, one concrete sentence on the right."
+  },
+  {
+   "code": "T2",
+   "id": "one-number-not-a-stats-row",
+   "group": "Template",
+   "name": "One number, not a stats row",
+   "do": "Pick the one figure that matters and set it large, with its source.",
+   "evidence": "Stats rows of 3 or 4 round numbers on 33 of about 110 AI landing pages; 6 curated sites use one oversized number instead.",
+   "fits": "both",
+   "replaces": [
+    "A5"
+   ],
+   "prompt": "Replace the row of stats with one real number set large, with a short line saying what it measures and where it comes from."
+  },
+  {
+   "code": "T3",
+   "id": "a-typed-client-list",
+   "group": "Template",
+   "name": "A typed client list",
+   "do": "Set client names as text in grey with one in black, instead of a logo strip.",
+   "evidence": "5 curated sites do this; invented text logos appear on about 8 AI pages.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Replace the logo strip with a short text list of real client names set in grey, one highlighted."
+  },
+  {
+   "code": "T4",
+   "id": "emphasis-from-type-not-colour",
+   "group": "Template",
+   "name": "Emphasis from type, not colour",
+   "do": "Make one word stand out with weight, size or a second typeface, not with an accent colour.",
+   "evidence": "A coloured or gradient word in the headline on about 67 of 110 AI landing pages; 7 curated sites mix serif and sans or light and black inside one headline.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Remove the coloured word in the headline. If emphasis is needed, change weight or typeface for that word."
+  },
+  {
+   "code": "T5",
+   "id": "a-declarative-headline",
+   "group": "Template",
+   "name": "A declarative headline",
+   "do": "Write the hero as a plain sentence of five or six words that ends in a period and names what the product does.",
+   "evidence": "Median hero headline on Mobbin product sites is 5 to 6 words; the distinctive ones are declarative sentences.",
+   "fits": "product",
+   "replaces": [
+    "A4"
+   ],
+   "prompt": "Rewrite the hero headline as one plain sentence of 5 to 7 words, ending in a period, that says what the product does for whom."
+  },
+  {
+   "code": "T6",
+   "id": "the-wordmark-once-at-full-width",
+   "group": "Template",
+   "name": "The wordmark, once, at full width",
+   "do": "Set the brand name across the whole width in one place, the hero or the footer.",
+   "evidence": "16 curated sites do this; it is the strongest identity move in the set.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Add the brand name set edge to edge across the full width once, in the footer or the hero."
+  },
+  {
+   "code": "T7",
+   "id": "a-two-tone-statement-paragraph",
+   "group": "Template",
+   "name": "A two-tone statement paragraph",
+   "do": "Open a section with one large paragraph: first sentence in ink, the rest in grey.",
+   "evidence": "5 curated sites, mostly products.",
+   "fits": "product",
+   "replaces": [],
+   "prompt": "Introduce the features section with one large paragraph whose first sentence is in full ink and the rest in a lighter grey."
+  },
+  {
+   "code": "T8",
+   "id": "change-the-density",
+   "group": "Template",
+   "name": "Change the density",
+   "do": "Follow a near-empty section with a dense one, then open up again.",
+   "evidence": "10 curated sites shift density this way; AI-built pages keep one rhythm throughout.",
+   "fits": "both",
+   "replaces": [
+    "A105"
+   ],
+   "prompt": "Vary section density: make one section nearly empty with a single statement, and one deliberately dense, like a table or index."
+  },
+  {
+   "code": "T9",
+   "id": "number-the-chapters",
+   "group": "Template",
+   "name": "Number the chapters",
+   "do": "Give long pages numbered sections or counts so they read like a table of contents.",
+   "evidence": "6 curated sites.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Number the main sections (01, 02, 03) in small text beside their headings."
+  },
+  {
+   "code": "T10",
+   "id": "the-hero-is-the-input",
+   "group": "Template",
+   "name": "The hero is the input",
+   "do": "Put the search box or prompt field in the hero, so the first action is using the product.",
+   "evidence": "3 curated product sites.",
+   "fits": "product",
+   "replaces": [],
+   "prompt": "Make the hero a working input (search, prompt or upload) instead of a headline with two buttons."
+  },
+  {
+   "code": "T11",
+   "id": "text-straight-on-the-photo",
+   "group": "Template",
+   "name": "Text straight on the photo",
+   "do": "Set small type in a quiet corner of a full-bleed photo, with no card or scrim box.",
+   "evidence": "10 curated sites.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Place the hero text directly on the full-bleed image in its quietest corner, with no card behind it."
+  },
+  {
+   "code": "T12",
+   "id": "commit-to-a-colour-field",
+   "group": "Template",
+   "name": "Commit to a colour field",
+   "do": "Give one section, or the whole page, one flat saturated colour.",
+   "evidence": "11 curated sites use one colour for the page; 8 colour-block their sections.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Give one key section a single flat saturated brand colour as its background, with no gradient or glow."
+  },
+  {
+   "code": "T13",
+   "id": "single-ink",
+   "group": "Template",
+   "name": "Single ink",
+   "do": "Use one colour for all type and graphics on one background, like a two-colour print.",
+   "evidence": "7 curated brand sites.",
+   "fits": "brand",
+   "replaces": [],
+   "prompt": "Use one ink colour for all type and graphics on a single background colour."
+  },
+  {
+   "code": "T14",
+   "id": "black-with-photos-as-the-colour",
+   "group": "Template",
+   "name": "Black, with photos as the colour",
+   "do": "For a dark page, use true black and let photography carry colour, not navy with a glow.",
+   "evidence": "8 curated sites; about 25 AI pages use navy or purple with a glow instead.",
+   "fits": "both",
+   "replaces": [
+    "A20"
+   ],
+   "prompt": "For dark mode, use near-black with no coloured glows; let images carry the colour."
+  },
+  {
+   "code": "T15",
+   "id": "a-signature-graphic-repeated",
+   "group": "Template",
+   "name": "A signature graphic, repeated",
+   "do": "Pick one motif, shape or texture and repeat it in every section.",
+   "evidence": "13 curated sites; all 6 AI pages that broke the template did this.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Choose one simple graphic motif from the brand and repeat it in every section at different scales."
+  },
+  {
+   "code": "T16",
+   "id": "an-editorial-grid-for-content",
+   "group": "Template",
+   "name": "An editorial grid for content",
+   "do": "For changelogs, case studies and docs, use columns, hairlines, dates and captions.",
+   "evidence": "8 curated sites.",
+   "fits": "product",
+   "replaces": [],
+   "prompt": "Lay out content lists as an editorial grid with hairline rules, dates and short captions instead of cards."
+  },
+  {
+   "code": "T17",
+   "id": "mono-labels-sparingly",
+   "group": "Template",
+   "name": "Mono labels, sparingly",
+   "do": "Use a monospace face for small metadata only: dates, codes, captions.",
+   "evidence": "10 curated sites, but bracketed mono labels now repeat across agency work.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Use monospace only for small metadata like dates and codes, never for headings.",
+   "watch": "Getting common: bracketed uppercase mono labels now read as a template."
+  },
+  {
+   "code": "T18",
+   "id": "watch-the-new-template",
+   "group": "Template",
+   "name": "Watch the new template",
+   "do": "Avoid the moves that are spreading through curated galleries: glow-orb heroes, logo walls under the hero, floating card collages, marquees, product UI on painted backgrounds.",
+   "evidence": "Each appears on 6 to 12 curated sites in our sample.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Do not add a blurred glow background, a logo wall under the hero, floating cards around the headline or a marquee ticker.",
+   "watch": "These are becoming the next template."
+  },
+  {
+   "code": "I1",
+   "id": "a-real-hero-image",
+   "group": "Images",
+   "name": "A real hero image",
+   "do": "Lead with a full-bleed photo or video of the real thing: product, place, people, work. No device mockup.",
+   "evidence": "About 35 of 126 curated sites; first screen covered by images is 100% on curated pages and 17% on AI-built.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Replace the text-only hero with a full-bleed photo or video of the actual product, team or place. Mark where the real asset goes if you do not have it."
+  },
+  {
+   "code": "I2",
+   "id": "brand-colour-inside-the-image",
+   "group": "Images",
+   "name": "Brand colour inside the image",
+   "do": "Put brand colour in the props, wardrobe, light or set, not as a wash over a generic photo.",
+   "evidence": "The top cohesion lever: 32 of 79 curated sites. AI pages paint a wash over stock instead (9 of 163).",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Do not tint stock photos with a colour overlay. Choose or brief images where the brand colours appear in the scene itself."
+  },
+  {
+   "code": "I3",
+   "id": "one-colour-grade",
+   "group": "Images",
+   "name": "One colour grade",
+   "do": "Give every photo the same white balance, saturation and grain.",
+   "evidence": "19 of 49 curated photo sites; the strongest signal on Mobbin brand sites (about 14 of the 20 most cohesive).",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Apply one consistent colour grade to every photo: same warmth, saturation held to about 60%, same grain."
+  },
+  {
+   "code": "I4",
+   "id": "one-light-and-one-setup",
+   "group": "Images",
+   "name": "One light and one setup",
+   "do": "Shoot products and variants with the same light, angle and background.",
+   "evidence": "11 of 49 curated photo sites; all 9 commerce grids we read on Mobbin.",
+   "fits": "brand",
+   "replaces": [],
+   "prompt": "Show every product with the same background, light direction and angle."
+  },
+  {
+   "code": "I5",
+   "id": "two-image-types-at-most",
+   "group": "Images",
+   "name": "Two image types at most",
+   "do": "Use one or two kinds of image. Add a third only with a bridge: a shared colour, frame or motif.",
+   "evidence": "Median 2 types on curated sites; mixed sources without a bridge broke cohesion on 19 AI pages.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Limit the page to two image types (for example photos and one illustration style). Remove the rest."
+  },
+  {
+   "code": "I6",
+   "id": "one-crop-shape",
+   "group": "Images",
+   "name": "One crop shape",
+   "do": "If images are masked, use one shape everywhere.",
+   "evidence": "5 curated sites.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Use one consistent crop shape for all images."
+  },
+  {
+   "code": "I7",
+   "id": "get-close",
+   "group": "Images",
+   "name": "Get close",
+   "do": "Crop hard into a detail: a texture, a hand, a surface.",
+   "evidence": "7 curated sites.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Use at least one tightly cropped detail image instead of a wide generic shot."
+  },
+  {
+   "code": "I8",
+   "id": "real-ui-with-real-data",
+   "group": "Images",
+   "name": "Real UI with real data",
+   "do": "Show the actual product with plausible, named data, sitting on a field of colour or texture.",
+   "evidence": "Real UI in 18 of 46 Mobbin product heroes and about 70% of feature sections.",
+   "fits": "product",
+   "replaces": [
+    "A169"
+   ],
+   "prompt": "Show real product screens with realistic, specific data on a flat colour or texture field, not a generated mockup."
+  },
+  {
+   "code": "I9",
+   "id": "a-material-not-a-gloss",
+   "group": "Images",
+   "name": "A material, not a gloss",
+   "do": "Use one texture or material (paper, grain, wood, halftone) instead of glossy gradients.",
+   "evidence": "10 curated sites.",
+   "fits": "both",
+   "replaces": [
+    "A1"
+   ],
+   "prompt": "Replace gradient blobs with one subtle texture taken from the brand (paper, grain, halftone)."
+  },
+  {
+   "code": "I10",
+   "id": "illustration-from-one-hand",
+   "group": "Images",
+   "name": "Illustration from one hand",
+   "do": "Draw illustrations with brand palette only, one or two stroke weights, one perspective, and no text inside.",
+   "evidence": "The rule set repeated across IBM, GitLab, Atlassian, ServiceNow and SAP illustration guidelines; all 7 illustration-led brands on Mobbin.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Keep all illustrations in one style: brand colours only, one or two stroke weights, one perspective, no text inside images."
+  },
+  {
+   "code": "I11",
+   "id": "backgrounds-from-the-photos",
+   "group": "Images",
+   "name": "Backgrounds from the photos",
+   "do": "Sample section background colours from the images on the page.",
+   "evidence": "About 16 brand sites on Mobbin.",
+   "fits": "brand",
+   "replaces": [],
+   "prompt": "Pick section background colours by sampling tones from the page photos."
+  },
+  {
+   "code": "I12",
+   "id": "type-as-the-image",
+   "group": "Images",
+   "name": "Type as the image",
+   "do": "With no budget for imagery, make the typography the visual: big, cropped, confident.",
+   "evidence": "First of the no-budget fixes; 16 curated sites use the wordmark as the main visual.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "If there are no real images, make typography the main visual instead of stock or generated pictures."
+  },
+  {
+   "code": "I13",
+   "id": "your-own-photos-graded",
+   "group": "Images",
+   "name": "Your own photos, graded",
+   "do": "Use the owner's phone photos with one grade and one crop, and drop the ones that do not fit.",
+   "evidence": "27 AI-built pages use owner photos, only 6 of them cohesive; the difference is grading and editing.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Use the real photos provided, all with one colour grade and one aspect ratio. Leave out any that do not match."
+  },
+  {
+   "code": "I14",
+   "id": "generated-images-as-one-batch",
+   "group": "Images",
+   "name": "Generated images as one batch",
+   "do": "If you use AI images, make them from one prompt template in one style, and ban glossy and neon looks.",
+   "evidence": "47 of 163 AI-built pages use generic stock or AI photos; only pages with one anchor held together.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "If generating images, use one prompt template with one style, one palette and one light, and avoid glossy, neon or 3D-render looks."
+  },
+  {
+   "code": "I15",
+   "id": "fewer-images",
+   "group": "Images",
+   "name": "Fewer images",
+   "do": "When images do not match, use fewer of them.",
+   "evidence": "Mixed grades and unrelated sources were the main reason curated sites broke cohesion.",
+   "fits": "both",
+   "replaces": [],
+   "prompt": "Remove images that do not match the rest. Fewer, consistent images beat many mixed ones."
+  },
+  {
+   "code": "C1",
+   "id": "cut-the-explainer-lines",
+   "group": "Copy",
+   "name": "Cut the explainer lines",
+   "do": "Delete the grey line under a heading unless it adds a number, a limit or who it is for.",
+   "evidence": "A subtitle under 80% or more of headings on 47% of AI-built pages, 12% of curated.",
+   "fits": "both",
+   "replaces": [
+    "A291",
+    "A63"
+   ],
+   "prompt": "Delete subtitles under headings that restate the heading. Keep one only if it adds a specific fact."
+  },
+  {
+   "code": "C2",
+   "id": "sentence-case-headings",
+   "group": "Copy",
+   "name": "Sentence case headings",
+   "do": "Capitalise only the first word and names.",
+   "evidence": "Median share of Title Case headings: 53% on AI-built pages, 10% on curated.",
+   "fits": "both",
+   "replaces": [
+    "B164"
+   ],
+   "prompt": "Change headings and buttons to sentence case."
+  },
+  {
+   "code": "C3",
+   "id": "commas-and-full-stops",
+   "group": "Copy",
+   "name": "Commas and full stops",
+   "do": "Write with commas and full stops instead of dashes.",
+   "evidence": "Dashes per 1,000 words: 5.4 on AI-built pages, 0 on curated (medians).",
+   "fits": "both",
+   "replaces": [
+    "A43"
+   ],
+   "prompt": "Replace em and en dashes with commas, full stops or parentheses."
+  },
+  {
+   "code": "C4",
+   "id": "buttons-that-say-what-happens",
+   "group": "Copy",
+   "name": "Buttons that say what happens",
+   "do": "Start each button with a verb that names the result.",
+   "evidence": "Generic labels are named as an AI default by NN/g guidance and LogRocket.",
+   "fits": "both",
+   "replaces": [
+    "A294",
+    "A45"
+   ],
+   "prompt": "Rename buttons with a verb and the result, for example \"Book a demo\" or \"Download the report\", never \"Submit\" or \"Learn more\"."
+  },
+  {
+   "code": "C5",
+   "id": "one-word-for-one-thing",
+   "group": "Copy",
+   "name": "One word for one thing",
+   "do": "Keep a short word list and use one name per object and action.",
+   "evidence": "Long established consistency heuristic; screens generated one by one drift.",
+   "fits": "both",
+   "replaces": [
+    "A295"
+   ],
+   "prompt": "Use one name for each object and action across every screen. List the terms first, then apply them."
+  },
+  {
+   "code": "C6",
+   "id": "proof-you-can-check",
+   "group": "Copy",
+   "name": "Proof you can check",
+   "do": "Use named, photographed testimonials and monochrome logos of real customers.",
+   "evidence": "8 of 10 testimonial sets on Mobbin product sites are named and photographed; logo strips are monochrome in 10 of 10.",
+   "fits": "both",
+   "replaces": [
+    "A17",
+    "A109"
+   ],
+   "prompt": "Use only real, named testimonials with a photo and role. If you have none, remove the section."
+  },
+  {
+   "code": "P1",
+   "id": "platform-margins",
+   "group": "Product screens",
+   "name": "Platform margins",
+   "do": "Use 16pt side margins on phone screens, 20pt on onboarding and paywalls.",
+   "evidence": "About 70 of 122 iOS screens on Mobbin use 16pt.",
+   "fits": "product",
+   "replaces": [
+    "A84"
+   ],
+   "prompt": "Set phone side margins to 16pt, 20pt on onboarding and paywall screens."
+  },
+  {
+   "code": "P2",
+   "id": "three-to-five-type-sizes",
+   "group": "Product screens",
+   "name": "Three to five type sizes",
+   "do": "Use three to five sizes per screen: large title, section, body, caption.",
+   "evidence": "Good iOS screens use 3 to 5 sizes; cheap-looking ones use 6 to 8.",
+   "fits": "product",
+   "replaces": [],
+   "prompt": "Limit each screen to 3 to 5 type sizes: 34 large title, 20 to 22 section, 17 body, 12 to 13 caption."
+  },
+  {
+   "code": "P3",
+   "id": "one-pinned-primary-button",
+   "group": "Product screens",
+   "name": "One pinned primary button",
+   "do": "One full-width primary button, 48 to 56pt tall, pinned; the secondary action is a text link.",
+   "evidence": "The pattern on most iOS screens we read.",
+   "fits": "product",
+   "replaces": [
+    "B122"
+   ],
+   "prompt": "Use one full-width primary button pinned to the bottom and make secondary actions text links."
+  },
+  {
+   "code": "P4",
+   "id": "rows-people-can-tap",
+   "group": "Product screens",
+   "name": "Rows people can tap",
+   "do": "Make list rows 44 to 56pt tall, with dividers starting where the text starts.",
+   "evidence": "Median row 52pt; dividers inset to the text in about 80% of iOS screens.",
+   "fits": "product",
+   "replaces": [
+    "A185"
+   ],
+   "prompt": "Make list rows at least 44pt tall and start dividers at the text edge, not the screen edge."
+  },
+  {
+   "code": "P5",
+   "id": "money-that-lines-up",
+   "group": "Product screens",
+   "name": "Money that lines up",
+   "do": "Use tabular figures for prices and totals, with smaller cents.",
+   "evidence": "Seen on the best finance and commerce apps we read.",
+   "fits": "product",
+   "replaces": [],
+   "prompt": "Use tabular figures for all money and numbers in tables."
+  },
+  {
+   "code": "P6",
+   "id": "accent-under-ten-percent",
+   "group": "Product screens",
+   "name": "Accent under ten percent",
+   "do": "Keep the accent to 3 to 10% of the screen.",
+   "evidence": "90 of 122 iOS screens.",
+   "fits": "product",
+   "replaces": [],
+   "prompt": "Keep accent colour to under 10% of each screen."
+  }
+ ]
+}
