@@ -1,11 +1,11 @@
 {
  "name": "Slop Patterns taxonomy",
- "version": "1.13.0",
- "released": "2026-12-11",
+ "version": "1.14.0",
+ "released": "2026-12-14",
  "license": "MIT",
  "url": "https://sloppatterns.com",
  "cite": "https://github.com/pavithralamahewa/slop-patterns/blob/main/CITATION.cff",
- "count": 580,
+ "count": 582,
  "checkedAutomatically": 101,
  "patterns": [
   {
@@ -14926,6 +14926,64 @@
     {
      "t": "ServiceNow Horizon Design System: Managing the words",
      "u": "https://horizon.servicenow.com/guidelines/words/managing-the-words"
+    }
+   ]
+  },
+  {
+   "code": "B293",
+   "id": "the-empty-shell",
+   "name": "The Empty Shell",
+   "category": "Performance",
+   "track": "behavioral",
+   "harm": "Clarity",
+   "detection": "needs a person",
+   "url": "https://sloppatterns.com/#the-empty-shell",
+   "version": "1.0",
+   "added": "2026-12-14",
+   "updated": "2026-12-14",
+   "oneLiner": "The page looks finished in a browser, but the HTML it actually sends is one empty div, so search engines, AI search and link previews see nothing.",
+   "fix": "Serve public pages as finished HTML: use server side rendering or static generation for the landing, pricing, about and blog pages, and keep client only rendering for screens behind a login. Give every page its own title and description in that HTML. Before launch, fetch each public URL without a browser and check that a sentence of real body text is in the response.",
+   "sources": [
+    {
+     "t": "Building apps using TanStack Start (Lovable blog)",
+     "u": "https://lovable.dev/blog/building-apps-using-tanstack-start"
+    },
+    {
+     "t": "Upgrade a project to TanStack Start (Lovable documentation)",
+     "u": "https://docs.lovable.dev/features/upgrade-to-tanstack-start"
+    },
+    {
+     "t": "Why Your Vibe-Coded Website Isn't Showing Up in AI Search",
+     "u": "https://prerender.io/blog/vibe-coded-website-invisible-in-ai-search/"
+    },
+    {
+     "t": "The 'vibe coding' bubble has a rendering problem nobody is talking about",
+     "u": "https://dev.to/juanauriti/the-vibe-coding-bubble-has-a-rendering-problem-nobody-is-talking-about-2db9"
+    }
+   ]
+  },
+  {
+   "code": "A296",
+   "id": "the-label-you-can-t-say",
+   "name": "The Label You Can't Say",
+   "category": "Accessibility",
+   "track": "surface",
+   "harm": "Accessibility",
+   "detection": "needs a person",
+   "url": "https://sloppatterns.com/#the-label-you-can-t-say",
+   "version": "1.0",
+   "added": "2026-12-14",
+   "updated": "2026-12-14",
+   "oneLiner": "A button or link shows one set of words, but a hidden aria-label gives it a different name, so saying what you see does nothing.",
+   "fix": "Do not put aria-label on a control that already has visible text; let the text name it. If extra context is needed, keep the visible words first and whole in the name, or add it with aria-describedby. Keep aria-label for icon only buttons, and use the word people would say.",
+   "sources": [
+    {
+     "t": "Can Vibe Coding Produce Accessible Websites: An Empirical Study on LLM Coding Agents and Skills",
+     "u": "https://arxiv.org/abs/2611.29822"
+    },
+    {
+     "t": "aria-label is a code smell",
+     "u": "https://ericwbailey.website/published/aria-label-is-a-code-smell/"
     }
    ]
   }

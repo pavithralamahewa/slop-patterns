@@ -1,19 +1,19 @@
 {
  "name": "Slop Patterns",
- "version": "1.13.0",
- "released": "2026-12-11",
+ "version": "1.14.0",
+ "released": "2026-12-14",
  "license": "MIT",
  "maintainer": "Pavithra Lamahewa, Precious Studio",
  "url": "https://sloppatterns.com",
  "counts": {
-  "patterns": 580,
+  "patterns": 582,
   "detectableFromCode": 102,
   "needsRenderedPage": 9,
-  "judgementOnly": 469,
-  "sourced": 460,
+  "judgementOnly": 471,
+  "sourced": 462,
   "practitionerObserved": 94,
   "evidenceNeeded": 26,
-  "sourceLinks": 1268
+  "sourceLinks": 1274
  },
  "versioning": {
   "library": "Semantic. MAJOR when a pattern is removed or its id changes. MINOR when patterns or detectors are added. PATCH for wording, sources and fixes to existing detectors.",
@@ -21,6 +21,18 @@
   "ids": "Pattern ids and codes are permanent. A retired pattern keeps its code and is marked retired, never reused."
  },
  "changelog": [
+  {
+   "version": "1.14.0",
+   "date": "2026-12-14",
+   "added": [
+    "B293 The Empty Shell",
+    "A296 The Label You Can't Say"
+   ],
+   "changed": [
+    "Library grows from 580 to 582 patterns."
+   ],
+   "notes": "Public pages served as an empty HTML shell that crawlers and link previews cannot read, and hidden aria-labels that replace the visible words voice control users say."
+  },
   {
    "version": "1.13.0",
    "date": "2026-12-11",
