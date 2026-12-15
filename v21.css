@@ -157,7 +157,7 @@ h1.pat{line-height:1.05}h1.pat span{font-family:inherit}
 .askhint b{display:block;font-size:13px;font-weight:600}
 .askhint span{display:block;font-size:12px;line-height:17px;color:var(--ink-mid);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .railsearch.isurl::after{content:"Enter to scan this site";position:absolute;left:0;top:calc(100% + 6px);font:500 11px var(--mono);color:var(--pen)}
-.railsearch.isurl{margin-bottom:22px}.railsearch.isurl::after{top:calc(100% + 5px)}.railsearch input{font-size:13.5px}
+.railsearch.isurl{margin-bottom:22px}.railsearch.isurl::after{top:calc(100% + 5px)}.railsearch input{font-size:16px}
 /* v2.2 search results: say what this is, offer the way back, no sort tabs (results are by relevance) */
 .qhd .qk{margin:0 0 8px;font:500 12px/18px var(--mono);color:var(--pen)}
 .qhd h2{word-break:break-word}

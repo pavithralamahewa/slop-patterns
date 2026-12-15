@@ -53,7 +53,7 @@ body.rail .railtop{margin-top:16px}
 .railsearch kbd{position:absolute;right:8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:var(--ink-dim);border:1px solid var(--hair);border-radius:4px;padding:0 5px;line-height:16px;pointer-events:none;transition:opacity var(--fast) var(--ease)}
 .railsearch input:focus ~ kbd, .railsearch.has kbd{opacity:0}
 body:not(.rail) .railsearch{margin:0;width:230px}
-body:not(.rail) .railsearch input{font-size:13px}
+body:not(.rail) .railsearch input{font-size:16px}
 @media (max-width:640px){body:not(.rail) .railsearch{display:none}}
 @media (max-width:1000px){body.rail .nav-in{height:auto;min-height:60px;flex-wrap:wrap;padding:12px 20px;row-gap:8px}}
 @media (max-width:1000px){body.rail .railtop{margin-top:0}}
@@ -93,7 +93,7 @@ body:not(.rail) .railsearch input{font-size:13px}
 .railsearch.isurl::after{content:"Enter to scan this site";position:absolute;left:0;top:calc(100% + 6px);font:500 11px var(--mono);color:var(--pen)}
 .railsearch.isurl{margin-bottom:22px}
 .railsearch.isurl::after{top:calc(100% + 5px)}
-.railsearch input{font-size:13.5px}
+.railsearch input{font-size:16px}
 .railfoot{border-top:1px solid var(--hair);padding-top:14px!important;margin-top:18px!important;font-size:12px;line-height:18px;color:var(--ink-dim)}
 .railfoot > a{display:inline-block!important;margin-right:14px;font-size:12px;font-weight:500;color:var(--ink-mid)}
 .railfoot .cc{margin-top:8px!important;font-size:11.5px;line-height:17px;color:var(--ink-dim)}
