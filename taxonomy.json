@@ -1,11 +1,11 @@
 {
  "name": "Slop Patterns taxonomy",
- "version": "1.14.0",
- "released": "2026-12-14",
+ "version": "1.15.0",
+ "released": "2026-12-21",
  "license": "MIT",
  "url": "https://sloppatterns.com",
  "cite": "https://github.com/pavithralamahewa/slop-patterns/blob/main/CITATION.cff",
- "count": 582,
+ "count": 584,
  "checkedAutomatically": 101,
  "patterns": [
   {
@@ -14984,6 +14984,60 @@
     {
      "t": "aria-label is a code smell",
      "u": "https://ericwbailey.website/published/aria-label-is-a-code-smell/"
+    }
+   ]
+  },
+  {
+   "code": "B294",
+   "id": "refresh-and-it-s-a-404",
+   "name": "Refresh And It's A 404",
+   "category": "Navigation",
+   "track": "behavioral",
+   "harm": "Clarity",
+   "detection": "needs a person",
+   "url": "https://sloppatterns.com/#refresh-and-it-s-a-404",
+   "version": "1.0",
+   "added": "2026-12-21",
+   "updated": "2026-12-21",
+   "oneLiner": "Every page opens when you click through from the home page, but refreshing it or opening its link lands on the host's 404.",
+   "fix": "Add the host's rewrite rule so app addresses are served by index.html: a rewrites entry in vercel.json on Vercel, or a _redirects file in the public folder on Netlify. If the framework renders on a server, deploy it to a host that runs that server instead of adding the rule. Keep a real not found page for addresses the app does not know. Test on the live domain, not in the preview.",
+   "sources": [
+    {
+     "t": "Vite on Vercel (Vercel documentation)",
+     "u": "https://vercel.com/docs/frameworks/frontend/vite"
+    },
+    {
+     "t": "Production redirect running 404 error on page refresh (Bolt.new) - netlify.toml (Netlify Support Forums)",
+     "u": "https://answers.netlify.com/t/production-redirect-running-404-error-on-page-refresh-bolt-new-netlify-toml/143636"
+    },
+    {
+     "t": "Vercel 404 on Refresh? How to Fix It for Your Vibe-Coded App (2026)",
+     "u": "https://selfmadenewbie.com/vercel-404-on-refresh/"
+    }
+   ]
+  },
+  {
+   "code": "B295",
+   "id": "one-address-for-every-page",
+   "name": "One Address For Every Page",
+   "category": "Navigation",
+   "track": "behavioral",
+   "harm": "Productivity",
+   "detection": "needs a person",
+   "url": "https://sloppatterns.com/#one-address-for-every-page",
+   "version": "1.0",
+   "added": "2026-12-21",
+   "updated": "2026-12-21",
+   "oneLiner": "The menu switches between Home, Features and Pricing, but the address bar never changes, so no page can be linked, bookmarked or gone back to.",
+   "fix": "Give every page its own path and make the menu real links with an href, using the framework's router. Say it in the prompt: each page needs its own address that opens it directly. Keep component state for small things such as an open menu, and put anything a person might share or return to in the URL.",
+   "sources": [
+    {
+     "t": "I gave my install prompt to Lovable, v0, Bolt and Claude Code. Here's what broke.",
+     "u": "https://dev.to/patrick_obrien_9d32049d27/i-gave-my-install-prompt-to-lovable-v0-bolt-and-claude-code-heres-what-broke-233i"
+    },
+    {
+     "t": "Introducing Durable UI: The 30% That Vibe Coding Can't Teach You",
+     "u": "https://blog.sailscasts.com/introducing-durable-ui/"
     }
    ]
   }

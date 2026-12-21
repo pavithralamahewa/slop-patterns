@@ -22521,6 +22521,86 @@ const DATA=[
   "added": "2026-12-14",
   "updated": "2026-12-14",
   "detect": "judgement"
+ },
+ {
+  "id": "refresh-and-it-s-a-404",
+  "name": "Refresh And It's A 404",
+  "track": "behavioral",
+  "group": "Input & feedback",
+  "category": "Navigation",
+  "harm": "Clarity",
+  "origin": "Tool default",
+  "oneLiner": "Every page opens when you click through from the home page, but refreshing it or opening its link lands on the host's 404.",
+  "looksLike": "You click Pricing and it loads. You press refresh and the same address now shows the host's own Page not found screen. The link you pasted to a colleague fails, and so does the return from a payment or a sign in email, because those open an inner page directly. The home page always works, so the owner never sees it.",
+  "why": "Many AI builders and coding agents produce a single page app with one real file, index.html, and pages that exist only in browser code. The builder's preview and the local dev server send every address to that file, so the app passes every check there. Once the project is moved to another host, that host looks for a real file at the address unless a rewrite rule was added, and that rule lives in hosting settings that no prompt for a page or feature mentions.",
+  "who": "Anyone arriving from a shared link, a bookmark, a search result, an email or a payment return, and owners who lose those visitors without knowing.",
+  "theFix": "Add the host's rewrite rule so app addresses are served by index.html: a rewrites entry in vercel.json on Vercel, or a _redirects file in the public folder on Netlify. If the framework renders on a server, deploy it to a host that runs that server instead of adding the rule. Keep a real not found page for addresses the app does not know. Test on the live domain, not in the preview.",
+  "heur": "On the live domain, request each inner route directly, for example with curl, and flag any route that is reachable by clicking but returns 404. In the code, flag a client side router with no rewrite rule for the host in use. Human review: open an inner page and press refresh.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "Vite on Vercel (Vercel documentation)",
+    "u": "https://vercel.com/docs/frameworks/frontend/vite"
+   },
+   {
+    "t": "Production redirect running 404 error on page refresh (Bolt.new) - netlify.toml (Netlify Support Forums)",
+    "u": "https://answers.netlify.com/t/production-redirect-running-404-error-on-page-refresh-bolt-new-netlify-toml/143636"
+   },
+   {
+    "t": "Vercel 404 on Refresh? How to Fix It for Your Vibe-Coded App (2026)",
+    "u": "https://selfmadenewbie.com/vercel-404-on-refresh/"
+   }
+  ],
+  "code": "B294",
+  "rel": [
+   "everything-is-200",
+   "the-developer-facing-error-page",
+   "the-localhost-confirmation-link"
+  ],
+  "tier": "sourced",
+  "observed": "Vercel's documentation says deep linking will not work out of the box for Vite single page apps and gives the rewrite to add. A Bolt user reported the failure on Netlify's forum in April 2025, and a fix guide from October 2026 lists older Lovable projects and most Bolt and Cursor apps as the kind affected. Lovable's own hosting handles the fallback, and its projects created since May 2026 render on a server and need a different setup.",
+  "version": "1.0",
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "detect": "judgement"
+ },
+ {
+  "id": "one-address-for-every-page",
+  "name": "One Address For Every Page",
+  "track": "behavioral",
+  "group": "Agency & control",
+  "category": "Navigation",
+  "harm": "Productivity",
+  "origin": "Model",
+  "oneLiner": "The menu switches between Home, Features and Pricing, but the address bar never changes, so no page can be linked, bookmarked or gone back to.",
+  "looksLike": "You click Pricing and the screen changes, yet the address is still the home page. Pressing Back leaves the site instead of returning to the last page. Copy the link to share what you are looking at and the other person lands on Home. The menu items are buttons, so opening one in a new tab is not possible either.",
+  "why": "Asked for a site with several pages, a model can take page to mean a view and keep the current one in component state, because that needs no router and no extra files. The result looks the same as real pages when you click through it in the preview, and nothing in the prompt says each page needs its own address.",
+  "who": "Visitors who use Back, bookmarks, new tabs or shared links, support and sales teams who need to send someone to a page, and owners whose inner pages cannot be found in search.",
+  "theFix": "Give every page its own path and make the menu real links with an href, using the framework's router. Say it in the prompt: each page needs its own address that opens it directly. Keep component state for small things such as an open menu, and put anything a person might share or return to in the URL.",
+  "heur": "Click every item in the main menu and flag when the view changes but location.pathname does not. In the code, flag main navigation built from buttons that set a page or view variable. Human review: open an inner page, copy the address into a private window and check that the same page opens, then press Back.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "I gave my install prompt to Lovable, v0, Bolt and Claude Code. Here's what broke.",
+    "u": "https://dev.to/patrick_obrien_9d32049d27/i-gave-my-install-prompt-to-lovable-v0-bolt-and-claude-code-heres-what-broke-233i"
+   },
+   {
+    "t": "Introducing Durable UI: The 30% That Vibe Coding Can't Teach You",
+    "u": "https://blog.sailscasts.com/introducing-durable-ui/"
+   }
+  ],
+  "code": "B295",
+  "rel": [
+   "filters-lost-on-back",
+   "refresh-and-it-s-a-404",
+   "the-empty-shell"
+  ],
+  "tier": "sourced",
+  "observed": "In a November 2026 test that gave four AI tools the same request for a multi page site, Bolt built one whose address never changed: every URL showed the home page and the menu items were buttons. Adding a sentence asking for a page with its own address fixed it in the preview. It was one run per tool. A developer who teaches a course on the subject lists views that cannot be shared among the default output of AI generated interface code.",
+  "version": "1.0",
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "detect": "judgement"
  }
 ];
 var ART={};
@@ -24079,7 +24159,7 @@ Object.assign(ART, {
 /* ===== MCP landing page ===== */
 const MCP_ENDPOINT = 'https://sloppatterns.com/mcp';
 
-const LIB_VERSION = '1.14.0';
+const LIB_VERSION = '1.15.0';
 const dmy = s => { const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const [y,m,d]=String(s).split('-'); return (+d)+' '+M[+m-1]+' '+y; };
 const DETECTED = ['a1','a2','a3','a6','a7','a8','a10','a12','a15','a16','a18','a19','b31','b32','b34','a20','a22','a25','a36','a37','a40','a43','a44','a45','a46','a47','a48','b118','b122','b123','b115','b117','b119','b124','b134','b135','b137','b131','b133','a32','a23','a24','a38','a49','a50','a51','a52','a53','a54','a55','a56','a57','a58','a59','a60','a61','a62','a63','a64','a65','a66','a69','a71','a9','a26','a11','a27','a28','a29','a30','a35','a67','a21','a13','a5','a41','a42','a14','b89','b104','b109','b125','b169','b182','a73','a74','a76','a77','a78','a79','a81','a82','a83','a88','a90','a92','b164','a89','b166','b168','b170','b179','b180','b181'];
 /* rules whose pattern is in this library; counts of patterns use this, counts of rules use DETECTED */
