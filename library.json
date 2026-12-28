@@ -1,19 +1,19 @@
 {
  "name": "Slop Patterns",
- "version": "1.14.0",
- "released": "2026-12-14",
+ "version": "1.15.0",
+ "released": "2026-12-28",
  "license": "MIT",
  "maintainer": "Pavithra Lamahewa, Precious Studio",
  "url": "https://sloppatterns.com",
  "counts": {
-  "patterns": 582,
+  "patterns": 583,
   "detectableFromCode": 102,
   "needsRenderedPage": 9,
-  "judgementOnly": 471,
-  "sourced": 462,
+  "judgementOnly": 472,
+  "sourced": 463,
   "practitionerObserved": 94,
   "evidenceNeeded": 26,
-  "sourceLinks": 1274
+  "sourceLinks": 1276
  },
  "versioning": {
   "library": "Semantic. MAJOR when a pattern is removed or its id changes. MINOR when patterns or detectors are added. PATCH for wording, sources and fixes to existing detectors.",
@@ -21,6 +21,17 @@
   "ids": "Pattern ids and codes are permanent. A retired pattern keeps its code and is marked retired, never reused."
  },
  "changelog": [
+  {
+   "version": "1.15.0",
+   "date": "2026-12-28",
+   "added": [
+    "A297 The Waving Hello"
+   ],
+   "changed": [
+    "Library grows from 582 to 583 patterns."
+   ],
+   "notes": "Dashboards whose page heading is a personal greeting with a waving hand."
+  },
   {
    "version": "1.14.0",
    "date": "2026-12-14",
