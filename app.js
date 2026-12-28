@@ -22521,6 +22521,44 @@ const DATA=[
   "added": "2026-12-14",
   "updated": "2026-12-14",
   "detect": "judgement"
+ },
+ {
+  "id": "the-waving-hello",
+  "name": "The Waving Hello",
+  "track": "surface",
+  "group": "Copy",
+  "category": "Copy",
+  "harm": "Clarity",
+  "origin": "Model",
+  "oneLiner": "The top of the dashboard says 'Welcome back, Sarah! 👋' where the name of the page and what needs you should be.",
+  "looksLike": "You sign in and the biggest words on the screen are 'Welcome back, Sarah! 👋', sometimes 'Good morning, Alex' with a line under it like 'Here's what's happening today.' The greeting is the page heading, so nothing says whether this is Overview, Projects or Billing. It is the same on the hundredth visit as on the first, and it often says 'back' to someone who signed up a minute ago.",
+  "why": "Dashboard templates and screenshots in training data open with a personal greeting, and a model asked for a friendly or personal app reaches for the user's name, which is already in the session data. A greeting is also the easiest way to fill the header slot when the prompt never said what the first screen is for.",
+  "who": "Returning users, who read past the same greeting every day to find their work; screen reader users, who hear the greeting and the emoji name as the page heading; and anyone switching between screens who cannot tell where they are.",
+  "theFix": "Make the page heading the name of the page or the period it shows, such as Overview or October 2026. Use the space for what changed or what needs attention. If a greeting matters to the brand, keep it small, drop the emoji and the exclamation mark, and say welcome rather than welcome back on a first visit.",
+  "heur": "An h1 or the largest text on an app screen that starts with Welcome, Welcome back, Hello, Hi, Hey or Good morning, afternoon or evening, followed by a name variable, often with 👋 or an exclamation mark. Human review: ask whether the heading would still be true on someone else's account.",
+  "sightings": "",
+  "sources": [
+   {
+    "t": "How to Make Your UI Look Less Like AI Slop (2026 Guide)",
+    "u": "https://www.tremoloo.com/blog/how-to-make-ui-look-less-like-ai-slop"
+   },
+   {
+    "t": "Unslop: Claude Skill to Fix AI-Looking UI (Live Demo) (Awesome Claude)",
+    "u": "https://awesomeclaude.ai/unslop"
+   }
+  ],
+  "code": "A297",
+  "rel": [
+   "the-app-that-keeps-selling",
+   "the-narrated-interface",
+   "emoji-bullets"
+  ],
+  "tier": "sourced",
+  "observed": "Design studios and makers of fix tools list greeting headlines with a waving hand among the first copy tells of generated dashboards, and suggest the page or period as the title instead. Neither gives a count.",
+  "version": "1.0",
+  "added": "2026-12-28",
+  "updated": "2026-12-28",
+  "detect": "judgement"
  }
 ];
 var ART={};
@@ -24079,7 +24117,7 @@ Object.assign(ART, {
 /* ===== MCP landing page ===== */
 const MCP_ENDPOINT = 'https://sloppatterns.com/mcp';
 
-const LIB_VERSION = '1.14.0';
+const LIB_VERSION = '1.15.0';
 const dmy = s => { const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const [y,m,d]=String(s).split('-'); return (+d)+' '+M[+m-1]+' '+y; };
 const DETECTED = ['a1','a2','a3','a6','a7','a8','a10','a12','a15','a16','a18','a19','b31','b32','b34','a20','a22','a25','a36','a37','a40','a43','a44','a45','a46','a47','a48','b118','b122','b123','b115','b117','b119','b124','b134','b135','b137','b131','b133','a32','a23','a24','a38','a49','a50','a51','a52','a53','a54','a55','a56','a57','a58','a59','a60','a61','a62','a63','a64','a65','a66','a69','a71','a9','a26','a11','a27','a28','a29','a30','a35','a67','a21','a13','a5','a41','a42','a14','b89','b104','b109','b125','b169','b182','a73','a74','a76','a77','a78','a79','a81','a82','a83','a88','a90','a92','b164','a89','b166','b168','b170','b179','b180','b181'];
 /* rules whose pattern is in this library; counts of patterns use this, counts of rules use DETECTED */

@@ -1,11 +1,11 @@
 {
  "name": "Slop Patterns taxonomy",
- "version": "1.14.0",
- "released": "2026-12-14",
+ "version": "1.15.0",
+ "released": "2026-12-28",
  "license": "MIT",
  "url": "https://sloppatterns.com",
  "cite": "https://github.com/pavithralamahewa/slop-patterns/blob/main/CITATION.cff",
- "count": 582,
+ "count": 583,
  "checkedAutomatically": 101,
  "patterns": [
   {
@@ -14984,6 +14984,31 @@
     {
      "t": "aria-label is a code smell",
      "u": "https://ericwbailey.website/published/aria-label-is-a-code-smell/"
+    }
+   ]
+  },
+  {
+   "code": "A297",
+   "id": "the-waving-hello",
+   "name": "The Waving Hello",
+   "category": "Copy",
+   "track": "surface",
+   "harm": "Clarity",
+   "detection": "needs a person",
+   "url": "https://sloppatterns.com/#the-waving-hello",
+   "version": "1.0",
+   "added": "2026-12-28",
+   "updated": "2026-12-28",
+   "oneLiner": "The top of the dashboard says 'Welcome back, Sarah! 👋' where the name of the page and what needs you should be.",
+   "fix": "Make the page heading the name of the page or the period it shows, such as Overview or October 2026. Use the space for what changed or what needs attention. If a greeting matters to the brand, keep it small, drop the emoji and the exclamation mark, and say welcome rather than welcome back on a first visit.",
+   "sources": [
+    {
+     "t": "How to Make Your UI Look Less Like AI Slop (2026 Guide)",
+     "u": "https://www.tremoloo.com/blog/how-to-make-ui-look-less-like-ai-slop"
+    },
+    {
+     "t": "Unslop: Claude Skill to Fix AI-Looking UI (Live Demo) (Awesome Claude)",
+     "u": "https://awesomeclaude.ai/unslop"
     }
    ]
   }
